@@ -1823,11 +1823,11 @@ nav{
 }
 
 .layer.is-above {
-  transform: translateY(-18px);
+  transform: translateY(-10px);
 }
 
 .layer.is-below {
-  transform: translateY(18px);
+  transform: translateY(10px);
 }
 
 .layer-plate{
@@ -1987,6 +1987,210 @@ nav{
   border-color: rgb(41 151 255 / var(--tw-border-opacity, 1));
   --tw-text-opacity: 1;
   color: rgb(41 151 255 / var(--tw-text-opacity, 1));
+}
+
+.layer {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.layer .layer-plate {
+  filter: brightness(0.85) drop-shadow(0 0 0 transparent);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.35s ease;
+}
+
+.layer[aria-selected="true"] .layer-plate {
+  transform: translateY(-4px) scale(1.06);
+  filter: brightness(1) drop-shadow(0 0 14px var(--c));
+}
+
+.layer:hover .layer-plate,
+.layer:focus-visible .layer-plate {
+  transform: translateY(-4px) scale(1.06);
+  filter: brightness(1) drop-shadow(0 0 18px var(--c));
+}
+
+.layer-label {
+  transition: color 0.15s, opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Estado cubo: paso entre niveles = 8 % del ancho de la placa */
+
+.layers-stack.is-cube .layer {
+  transform: translateY(calc((var(--mid) - var(--i)) * (var(--row) - var(--plate) * 0.08)));
+}
+
+.layers-stack.is-cube .layer .layer-plate {
+  transform: none;
+  filter: brightness(1) drop-shadow(0 0 0 transparent);
+}
+
+.layers-stack.is-cube .layer-label {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+/* Apertura más lenta que la navegación normal */
+
+.layers-stack.is-opening .layer {
+  transition-duration: 1.1s;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.layers-stack.is-opening .layer-label {
+  transition-delay: 0s, 0.6s, 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .layer .layer-plate,
+  .layer-label {
+    transition: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .layers {
+    container-type: inline-size;
+    grid-template-columns: 44px minmax(0, 1fr);
+    -moz-column-gap: 0.75rem;
+         column-gap: 0.75rem;
+    align-items: start;
+    scroll-margin-top: 5rem;
+  }
+
+  .layers-toggle {
+    display: none;
+  }
+
+  /* barra vertical */
+
+  .layers-stack {
+    --plate: 140px;
+    --row: 68px;
+    position: sticky;
+    top: 5rem;
+    gap: 4px;
+    padding: 0;
+  }
+
+  .layers-stack .layer {
+    justify-content: center;
+    transform: none;
+    border: 1px solid color-mix(in srgb, var(--c) 70%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--c) 20%, transparent);
+    transition: background-color 0.3s, border-color 0.3s, transform 0.8s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+
+  .layers-stack .layer[data-kind="formacion"] {
+    border-style: dashed;
+  }
+
+  .layers-stack .layer[aria-selected="true"] {
+    background: var(--c);
+    border-color: #f5f5f7;
+  }
+
+  .layers-stack .layer-label {
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.72rem;
+  }
+
+  .layers-stack .layer-fill {
+    display: none;
+  }
+
+  /* la placa solo se usa para el cubo */
+
+  .layers-stack .layer .layer-plate {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -36px 0 0 -70px;
+    opacity: 0;
+    transform: scale(0.25);
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.35s ease;
+  }
+
+  /* estado cubo */
+
+  .layers-stack.is-cube .layer {
+    transform: none;
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .layers-stack.is-cube .layer .layer-plate {
+    opacity: 1;
+    transform: translate(
+      calc(50cqw - 22px),
+      calc((var(--mid) - var(--i)) * (var(--row) + 4px - var(--plate) * 0.08))
+    );
+  }
+
+  .layers-stack.is-cube .layer-label {
+    transform: rotate(180deg);
+  }
+
+  .layers-stack.is-opening .layer {
+    transition-delay: 0.45s;
+  }
+
+  .layers-stack.is-opening .layer .layer-plate {
+    transition-delay: 0s, 0.55s;
+  }
+
+  .layers-stack.is-opening .layer-label {
+    transition-delay: 0s, 0.7s, 0s;
+  }
+
+  /* panel compacto */
+
+  .layers-panels {
+    touch-action: pan-y;
+    transition: opacity 0.4s ease;
+  }
+
+  .layers-stack.is-cube + .layers-panels {
+    opacity: 0;
+  }
+
+  .layers-stack.is-opening + .layers-panels {
+    transition-delay: 0.6s;
+  }
+
+  .layer-panel {
+    padding: 1rem;
+  }
+
+  .layer-panel .stack-evidence {
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .layer-panel .stack-chips {
+    gap: 0.35rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+
+  .layer-panel .stack-chips li {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .layers-stack .layer,
+  .layers-stack .layer .layer-plate,
+  .layers-panels {
+    transition: none;
+  }
 }
 
 /* -------- casos -------- */

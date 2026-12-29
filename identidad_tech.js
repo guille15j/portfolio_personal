@@ -184,7 +184,8 @@
     }
   }
 
-  /* ============ TRAYECTORIA INTERACTIVA (ESCRITORIO) ============ */
+  /* ============ TRAYECTORIA INTERACTIVA (ESCRITORIO) ============ */ 
+
   (function initExperiencia() {
     const section = document.getElementById("registro");
     const timeline = section && section.querySelector(".timeline");
@@ -387,7 +388,7 @@
     if ("ResizeObserver" in window) new ResizeObserver(() => { if (started) drawLines(false); }).observe(stage);
   })();
 
-  /* ============ STACK EN CAPAS ============ */
+/* ============ STACK EN CAPAS ============ */
   (function initStack() {
     const section = document.getElementById("sistemas");
     const list = section && section.querySelector(".stack-list");
@@ -395,6 +396,7 @@
     if (!blocks.length) return;
 
     const DURATION = 8000;
+    const EXPLODE_STORAGE_KEY = "stackCubeExploded";
 
     const LAYER_COLORS = [
       "rgb(56, 217, 150)",   // 1. Seguridad
@@ -405,13 +407,22 @@
       "rgb(244, 114, 182)",  // 6. Procesos
     ];
 
+    const LAYER_VARS = [
+      "rgba(56, 217, 150, 0.4)",
+      "rgba(59, 130, 246, 0.4)",
+      "rgba(168, 85, 247, 0.4)",
+      "rgba(245, 158, 11, 0.4)",
+      "rgba(34, 211, 238, 0.4)",
+      "rgba(236, 72, 153, 0.4)",
+    ];
+
     const ICON_PATHS = {
       seguridad:      `<path d="M100 29L128 41L116 58L100 63L84 58L72 41Z"/><ellipse cx="100" cy="46" rx="8" ry="3.5"/><circle cx="100" cy="46" r="2.2" fill="currentColor"/>`,
       ciberseguridad: `<path d="M100 29L128 41L116 58L100 63L84 58L72 41Z"/><ellipse cx="100" cy="46" rx="8" ry="3.5"/><circle cx="100" cy="46" r="2.2" fill="currentColor"/>`,
-      frontend: `<path d="M84 42L74 46.5L84 51 M116 41L126 45.5L116 50 M103 39L97 53" opacity="0.85"/>`,
+      frontend:       `<path d="M84 42L74 46.5L84 51 M116 41L126 45.5L116 50 M103 39L97 53" opacity="0.85"/>`,
       datos:          `<ellipse cx="100" cy="36" rx="18" ry="8"/><path d="M82 36V54C82 58.4 90 62 100 62C110 62 118 58.4 118 54V36"/>`,
-      backend: `<path d="M86 38C81 38 81 43 77 46C81 49 81 54 86 54 M114 38C119 38 119 43 123 46C119 49 119 54 114 54" opacity="0.88"/>`,
-      iot: `<circle cx="100" cy="52" r="2.6" fill="currentColor"/><path d="M88 47.5C95 43.5 105 43.5 112 47.5 M79 42.5C91 35.5 109 35.5 121 42.5" opacity="0.85"/>`,
+      backend:        `<path d="M86 38C81 38 81 43 77 46C81 49 81 54 86 54 M114 38C119 38 119 43 123 46C119 49 119 54 114 54" opacity="0.88"/>`,
+      iot:            `<circle cx="100" cy="52" r="2.6" fill="currentColor"/><path d="M88 47.5C95 43.5 105 43.5 112 47.5 M79 42.5C91 35.5 109 35.5 121 42.5" opacity="0.85"/>`,
       procesos:       `<path d="M68 51L82 44.8L91 48.8L77 55Z M93 39.8L107 33.6L116 37.6L102 43.8Z M114 49.2L128 43L137 47L123 53.2Z M86.5 46.8L97.5 41.8 M111.5 40.7L120.5 44.8"/>`,
     };
 
@@ -430,8 +441,8 @@
       const glyph = ICON_PATHS[key] || ICON_ORDER[index % ICON_ORDER.length];
 
       return `<svg class="layer-plate" viewBox="0 0 200 104" aria-hidden="true">
-        <path class="plate-left" d="M4 46L100 88V100L4 58Z"/>
-        <path class="plate-right" d="M100 88L196 46V58L100 100Z"/>
+        <path class="plate-left" d="M4 46L100 88V102L4 60Z"/>
+        <path class="plate-right" d="M100 88L196 46V60L100 102Z"/>
         <path class="plate-top" d="M100 4L196 46L100 88L4 46Z"/>
         <g style="color:${color};fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0.95;filter:drop-shadow(0 0 4px currentColor)">
           ${glyph}
@@ -455,12 +466,19 @@
     const toggle = el("button", "layers-toggle");
     toggle.type = "button";
 
+    const canCube = !prefersReducedMotion && "IntersectionObserver" in window;
+    let intro = canCube;
+    tablist.classList.toggle("is-cube", canCube);
+    tablist.style.setProperty("--mid", (blocks.length - 1) / 2);
+
     const layers = blocks.map((block, i) => {
       const tab = el("button", "layer");
       tab.type = "button";
       tab.id = "layer-tab-" + i;
       tab.dataset.kind = block.dataset.kind;
       tab.style.zIndex = blocks.length - i;
+      tab.style.setProperty("--i", i);
+      tab.style.setProperty("--c", LAYER_VARS[i % LAYER_VARS.length]);
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", "layer-panel-" + i);
       tab.innerHTML = renderPlate(block.dataset.kind, i);
@@ -484,6 +502,17 @@
     list.after(root);
     section.classList.add("layers-ready");
 
+    function openCube() {
+      if (!intro || tablist.classList.contains("is-opening")) return;
+      tablist.classList.add("is-opening");
+      setTimeout(() => tablist.classList.remove("is-cube"), 400);
+      setTimeout(() => {
+        tablist.classList.remove("is-opening");
+        intro = false;
+        sync();
+      }, 1600);
+    }
+
     const foundIndex = layers.findIndex(({ tab }) => tab.dataset.kind === "puesto");
     let current = foundIndex >= 0 ? foundIndex : 0;
     let anim = null;
@@ -492,8 +521,9 @@
     let focused = false;
     let visible = !("IntersectionObserver" in window);
 
+
     function sync() {
-      const run = !userPaused && !hovering && !focused && visible && !document.hidden;
+      const run = !intro && !userPaused && !hovering && !focused && visible && !document.hidden;
       if (anim && anim.playState !== "finished") {
         if (run) anim.play();
         else anim.pause();
@@ -521,7 +551,12 @@
     }
 
     layers.forEach(({ tab }, n) => {
-      tab.addEventListener("click", () => go(n));
+      tab.addEventListener("click", () => {
+        go(n);
+        if (isCompact && root.getBoundingClientRect().top < 0) {
+          root.scrollIntoView({ block: "start", behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }
+      });
       tab.addEventListener("keydown", (e) => {
         const target = { ArrowDown: n + 1, ArrowUp: n - 1, ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: layers.length - 1 }[e.key];
         if (target === undefined) return;
@@ -535,6 +570,19 @@
       userPaused = !userPaused;
       sync();
     });
+
+    let startX = 0;
+    let startY = 0;
+    panels.addEventListener("pointerdown", (e) => {
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+    panels.addEventListener("pointerup", (e) => {
+      if (!isCompact || e.pointerType === "mouse") return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1));
+    });
     [tablist, panels].forEach((zone) => {
       zone.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; sync(); } });
       zone.addEventListener("pointerleave", () => { hovering = false; sync(); });
@@ -544,12 +592,24 @@
     document.addEventListener("visibilitychange", sync);
 
     go(current);
+    tablist.addEventListener("focusin", openCube);
+    tablist.addEventListener("pointerdown", openCube);
+
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         sync();
       }, { threshold: 0.25 }).observe(root);
     }
+
+    if (canCube) {
+      new IntersectionObserver(([entry], obs) => {
+        if (entry.intersectionRatio < 0.6) return;
+        obs.disconnect();
+        openCube();
+      }, { threshold: 0.6 }).observe(tablist);
+    }
+
   })();
   /* ============ ACORDEÓN DE PROYECTOS ============ */
   document.querySelectorAll(".case").forEach((caseEl) => {
