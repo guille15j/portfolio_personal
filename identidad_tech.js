@@ -395,12 +395,49 @@
     if (!blocks.length) return;
 
     const DURATION = 8000;
-    const PLATE = `<svg class="layer-plate" viewBox="0 0 200 104" aria-hidden="true">
-      <path class="plate-left" d="M4 46L100 88V100L4 58Z"/>
-      <path class="plate-right" d="M100 88L196 46V58L100 100Z"/>
-      <path class="plate-top" d="M100 4L196 46L100 88L4 46Z"/>
-      <path class="plate-trace" d="M52 46L82 59L112 46L134 56M82 34L112 47M112 26L148 42"/>
-    </svg>`;
+
+    const LAYER_COLORS = [
+      "rgb(56, 217, 150)",   // 1. Seguridad
+      "rgb(96, 165, 250)",   // 2. Frontend
+      "rgb(192, 132, 252)",  // 3. Datos
+      "rgb(251, 146, 60)",   // 4. Backend
+      "rgb(34, 211, 238)",   // 5. IoT
+      "rgb(244, 114, 182)",  // 6. Procesos
+    ];
+
+    const ICON_PATHS = {
+      seguridad:      `<path d="M100 29L128 41L116 58L100 63L84 58L72 41Z"/><ellipse cx="100" cy="46" rx="8" ry="3.5"/><circle cx="100" cy="46" r="2.2" fill="currentColor"/>`,
+      ciberseguridad: `<path d="M100 29L128 41L116 58L100 63L84 58L72 41Z"/><ellipse cx="100" cy="46" rx="8" ry="3.5"/><circle cx="100" cy="46" r="2.2" fill="currentColor"/>`,
+      frontend: `<path d="M84 42L74 46.5L84 51 M116 41L126 45.5L116 50 M103 39L97 53" opacity="0.85"/>`,
+      datos:          `<ellipse cx="100" cy="36" rx="18" ry="8"/><path d="M82 36V54C82 58.4 90 62 100 62C110 62 118 58.4 118 54V36"/>`,
+      backend: `<path d="M86 38C81 38 81 43 77 46C81 49 81 54 86 54 M114 38C119 38 119 43 123 46C119 49 119 54 114 54" opacity="0.88"/>`,
+      iot: `<circle cx="100" cy="52" r="2.6" fill="currentColor"/><path d="M88 47.5C95 43.5 105 43.5 112 47.5 M79 42.5C91 35.5 109 35.5 121 42.5" opacity="0.85"/>`,
+      procesos:       `<path d="M68 51L82 44.8L91 48.8L77 55Z M93 39.8L107 33.6L116 37.6L102 43.8Z M114 49.2L128 43L137 47L123 53.2Z M86.5 46.8L97.5 41.8 M111.5 40.7L120.5 44.8"/>`,
+    };
+
+    const ICON_ORDER = [
+      ICON_PATHS.seguridad,
+      ICON_PATHS.frontend,
+      ICON_PATHS.datos,
+      ICON_PATHS.backend,
+      ICON_PATHS.iot,
+      ICON_PATHS.procesos,
+    ];
+
+    function renderPlate(kind, index) {
+      const key = (kind || "").toLowerCase();
+      const color = LAYER_COLORS[index % LAYER_COLORS.length];
+      const glyph = ICON_PATHS[key] || ICON_ORDER[index % ICON_ORDER.length];
+
+      return `<svg class="layer-plate" viewBox="0 0 200 104" aria-hidden="true">
+        <path class="plate-left" d="M4 46L100 88V100L4 58Z"/>
+        <path class="plate-right" d="M100 88L196 46V58L100 100Z"/>
+        <path class="plate-top" d="M100 4L196 46L100 88L4 46Z"/>
+        <g style="color:${color};fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0.95;filter:drop-shadow(0 0 4px currentColor)">
+          ${glyph}
+        </g>
+      </svg>`;
+    }
 
     const el = (tag, cls, text) => {
       const node = document.createElement(tag);
@@ -426,7 +463,7 @@
       tab.style.zIndex = blocks.length - i;
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", "layer-panel-" + i);
-      tab.innerHTML = PLATE;
+      tab.innerHTML = renderPlate(block.dataset.kind, i);
       const label = el("span", "layer-label", block.dataset.short);
       const fill = el("span", "layer-fill");
       label.append(fill);
@@ -447,9 +484,10 @@
     list.after(root);
     section.classList.add("layers-ready");
 
-    let current = layers.findIndex(({ tab }) => tab.dataset.kind === "puesto");
+    const foundIndex = layers.findIndex(({ tab }) => tab.dataset.kind === "puesto");
+    let current = foundIndex >= 0 ? foundIndex : 0;
     let anim = null;
-    let userPaused = prefersReducedMotion;
+    let userPaused = typeof prefersReducedMotion !== "undefined" && prefersReducedMotion;
     let hovering = false;
     let focused = false;
     let visible = !("IntersectionObserver" in window);
@@ -513,7 +551,6 @@
       }, { threshold: 0.25 }).observe(root);
     }
   })();
-
   /* ============ ACORDEÓN DE PROYECTOS ============ */
   document.querySelectorAll(".case").forEach((caseEl) => {
     const summaryBtn = caseEl.querySelector(".case-summary");

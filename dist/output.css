@@ -1849,8 +1849,46 @@ nav{
   transition: fill 320ms, stroke 320ms;
 }
 
+.layer:nth-child(1) {
+  --c: rgba(56, 217, 150, 0.4);
+}
+
+/* 1. Ciberseguridad - verde esmeralda/defensa */
+
+.layer:nth-child(2) {
+  --c: rgb(96, 165, 250, 0.4);
+}
+
+/* 2. Frontend - azul cielo/UI */
+
+.layer:nth-child(3) {
+  --c: rgb(192, 132, 252, 0.4);
+}
+
+/* 3. Datos - violeta/almacenamiento */
+
+.layer:nth-child(4) {
+  --c: rgb(251, 146, 60, 0.4);
+}
+
+/* 4. Backend - ámbar/naranja lógica */
+
+.layer:nth-child(5) {
+  --c: rgb(244, 114, 182, 0.4);
+}
+
+/* 5. Procesos - rosa/magenta flujo y colas */
+
 .plate-top {
-  fill: #1c1c1e;
+  fill: color-mix(in srgb, var(--c) 45%, #1c1c1e);
+}
+
+.layer[aria-selected="true"] .plate-top {
+  fill: var(--c);
+}
+
+.layer[aria-selected="true"] path {
+  stroke: #f5f5f7;
 }
 
 .plate-left {
@@ -1861,38 +1899,12 @@ nav{
   fill: #000000;
 }
 
-.layer-plate .plate-trace {
-  fill: none;
-}
-
 .layer[data-kind="formacion"] path {
   stroke-dasharray: 5 4;
 }
 
 .layer:hover .layer-plate path {
   stroke: #2997ff;
-}
-
-.layer[aria-selected="true"] .layer-plate {
-  transform: translateX(14px);
-}
-
-.layer[aria-selected="true"] path {
-  stroke: #2997ff;
-}
-
-.layer[aria-selected="true"] .plate-top {
-  fill: #2997ff;
-}
-
-.layer[aria-selected="true"] .plate-left {
-  fill: #0a84ff;
-}
-
-.layer[aria-selected="true"] .plate-trace {
-  fill: none;
-  stroke: #000000;
-  stroke-width: 2.5;
 }
 
 .layer-label{

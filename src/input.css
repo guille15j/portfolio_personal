@@ -404,17 +404,19 @@
     height: calc(var(--plate) * 0.52);
   }
   .layer-plate path { stroke: theme("colors.line-strong"); stroke-width: 1.5; stroke-linejoin: round; transition: fill theme("transitionDuration.base"), stroke theme("transitionDuration.base"); }
-  .plate-top { fill: theme("colors.bg-card"); }
+.layer:nth-child(1) { --c: rgba(56, 217, 150, 0.4); }   /* 1. Ciberseguridad - verde esmeralda/defensa */
+.layer:nth-child(2) { --c: rgb(96, 165, 250, 0.4); }  /* 2. Frontend - azul cielo/UI */
+.layer:nth-child(3) { --c: rgb(192, 132, 252, 0.4); } /* 3. Datos - violeta/almacenamiento */
+.layer:nth-child(4) { --c: rgb(251, 146, 60, 0.4); }  /* 4. Backend - ámbar/naranja lógica */
+.layer:nth-child(5) { --c: rgb(244, 114, 182, 0.4); } /* 5. Procesos - rosa/magenta flujo y colas */
+.plate-top { fill: color-mix(in srgb, var(--c) 45%, theme("colors.bg-card")); }
+.layer[aria-selected="true"] .plate-top { fill: var(--c); }
+.layer[aria-selected="true"] path { stroke: theme("colors.text-main"); }
+  
   .plate-left { fill: theme("colors.bg-elevated"); }
   .plate-right { fill: theme("colors.bg-dark"); }
-  .layer-plate .plate-trace { fill: none; }
   .layer[data-kind="formacion"] path { stroke-dasharray: 5 4; }
   .layer:hover .layer-plate path { stroke: theme("colors.accent"); }
-  .layer[aria-selected="true"] .layer-plate { transform: translateX(14px); }
-  .layer[aria-selected="true"] path { stroke: theme("colors.accent"); }
-  .layer[aria-selected="true"] .plate-top { fill: theme("colors.accent"); }
-  .layer[aria-selected="true"] .plate-left { fill: theme("colors.accent-strong"); }
-  .layer[aria-selected="true"] .plate-trace { fill: none; stroke: theme("colors.bg-dark"); stroke-width: 2.5; }
   .layer-label {
     @apply relative flex-1 min-w-0 ml-3 py-2 border-b border-line-subtle font-mono text-[0.85rem] text-text-muted transition-colors duration-fast ease-system;
   }
