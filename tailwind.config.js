@@ -26,9 +26,9 @@ module.exports = {
         "line-dark": "rgba(255, 255, 255, 0.08)",
       },
 fontFamily: {
-  display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
-  body: ["Inter", "system-ui", "sans-serif"],
-  mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+  display: ['"Sora"', "system-ui", "sans-serif"],
+  body: ['"Geist"', "system-ui", "sans-serif"],
+  mono: ['"Geist Mono"', "ui-monospace", "monospace"],
 },
       spacing: {
         pad: "clamp(1.25rem, 4vw, 3.5rem)",

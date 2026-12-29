@@ -55,11 +55,6 @@
    COMPONENTS
    ============================================================ */
 @layer components {
-
-
-
-
-
   .eyebrow {
     @apply font-mono text-[0.8rem] uppercase text-accent inline-flex items-center gap-[10px] mb-5;
     letter-spacing: 0.14em;
@@ -69,10 +64,7 @@
     @apply font-mono text-[0.75rem] uppercase text-accent block mb-3;
     letter-spacing: 0.12em;
   }
-
-
-
-
+  
   /* -------- buttons -------- */
   .btn {
     @apply relative inline-flex items-center justify-center gap-2 rounded-sm px-[1.5rem] py-[0.8rem]
@@ -171,13 +163,46 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feturbulence type='fractalnoise' basefrequency='.8' numoctaves='2' stitchtiles='stitch'/><fecolormatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   
-    .hero-layers {
+  /* retrato en blanco y negro, entre las líneas de nivel y el texto */
+  .hero-portrait {
+    @apply absolute top-0 right-0 pointer-events-none;
+    height: 62%;
+    transform: translate3d(0, calc(var(--sy, 0) * 0.1px), 0);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+  }
+  .hero-portrait > div {
+    @apply h-full;
+    transform: translate3d(calc(var(--mx, 0) * 18px), calc(var(--my, 0) * 9px), 0);
+    transition: transform 0.8s theme("transitionTimingFunction.system");
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  }
+  .hero-portrait img {
+    @apply block h-full w-auto object-contain;
+    max-width: min(46vw, 820px);
+    object-position: right top;
+    filter: grayscale(1) contrast(1.08) brightness(0.8);
+    opacity: 0.62;
+    mix-blend-mode: var(--portrait-blend, normal);
+  }
+  @media (max-width: 640px) {
+    .hero-portrait { top: 5.5rem; height: 26%; }
+    .hero-portrait img { max-width: 82vw; }
+    .hero-portrait > div {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 30%, transparent 78%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 30%, transparent 78%);
+    }
+  }
+
+  .hero-layers {
     @apply absolute inset-0;
     -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 82%);
     mask-image: linear-gradient(to bottom, #000 38%, transparent 82%);
   }
   @media (max-width: 640px) {
     .hero-layers {
+      opacity: 0.8;
       -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 42%);
       mask-image: linear-gradient(to bottom, #000 10%, transparent 42%);
     }
@@ -231,46 +256,65 @@
   .lead { @apply text-[1.1rem] text-text-muted mt-8; max-width: 56ch; line-height: 1.7; }
   .cta-row { @apply flex flex-wrap items-center gap-3; }
 
-    .hero-path-label { @apply font-mono text-[0.68rem] uppercase text-text-muted mt-6 mb-4; letter-spacing: 0.12em; }
-  .hero-path { @apply grid grid-cols-4 list-none p-0 mb-8; }
-  .hero-path li {
-    @apply relative flex flex-col gap-1 min-w-0 pt-6 pr-4;
-    animation: flow-in 0.4s theme("transitionTimingFunction.system") backwards;
+  /* -------- señal: las cifras dibujadas y unidas por un bus -------- */
+  /* móvil: lista vertical, dibujo a la izquierda y texto a la derecha, unidos por el bus */
+  .signal { @apply flex flex-col w-full mx-auto mb-8 py-5; --col: 112px; }
+  .sig-station { @apply grid items-center gap-x-4 text-left; grid-template-columns: var(--col) minmax(0, 1fr); grid-template-rows: auto auto; }
+  .sig-station svg { @apply block overflow-visible justify-self-center; grid-row: span 2; width: 100%; height: 80px; }
+  .sig-title { @apply self-end font-display font-semibold text-white text-[0.95rem] leading-snug transition-colors duration-fast ease-system; }
+  .sig-sub { @apply self-start font-mono text-[0.7rem] text-text-muted leading-snug mt-1; }
+  .sig-station:hover .sig-title { @apply text-accent; }
+  .sig-bus { @apply block w-0.5 h-6 my-1; margin-left: calc(var(--col) / 2 - 1px); background: repeating-linear-gradient(to bottom, theme("colors.accent") 0 6px, transparent 6px 14px); animation: sig-bus-y 0.8s linear infinite; }
+
+  /* desde tablet: en fila y centrado en la pantalla */
+  @media (min-width: 768px) {
+    .signal { @apply flex-row items-start justify-center gap-4 py-6; }
+    .signal > * { max-width: 100%; }
+    .sig-station { @apply flex flex-col text-center; flex: 0 1 13rem; }
+    .sig-station svg { @apply mb-3; width: auto; max-width: 100%; height: 128px; }
+    .sig-title, .sig-sub { @apply self-center; }
+    .sig-sub { max-width: 24ch; }
+    .sig-bus { @apply h-0.5 w-auto m-0; flex: 0 1 6rem; margin-top: 63px; background: repeating-linear-gradient(to right, theme("colors.accent") 0 6px, transparent 6px 14px); animation-name: sig-bus-x; }
   }
-  .hero-path li::before {
-    content: "";
-    @apply absolute top-0 left-0 w-3 h-3 rounded-full bg-accent transition-transform duration-fast ease-system;
-  }
-  .hero-path li::after {
-    content: "";
-    @apply absolute top-[5px] h-0.5 bg-accent/40 origin-left;
-    left: 1.1rem;
-    right: 0;
-    animation: flow-draw 0.4s theme("transitionTimingFunction.system") backwards;
-  }
-   .hero-path li:last-child::after { background: linear-gradient(90deg, color-mix(in srgb, theme("colors.accent") 40%, transparent), transparent); }
-  .hero-path li:nth-child(1) { animation-delay: 0.3s; }
-  .hero-path li:nth-child(1)::after { animation-delay: 0.4s; }
-  .hero-path li:nth-child(2) { animation-delay: 0.45s; }
-  .hero-path li:nth-child(2)::after { animation-delay: 0.55s; }
-  .hero-path li:nth-child(3) { animation-delay: 0.6s; }
-  .hero-path li:nth-child(3)::after { animation-delay: 0.7s; }
-  .hero-path li:nth-child(4) { animation-delay: 0.75s; }
-  .hero-path li:nth-child(4)::after { animation-delay: 0.85s; }
-  .hero-path li:hover::before { @apply scale-125; }
-  .hero-path b { @apply font-display font-semibold text-white; font-size: clamp(1rem, 1.7vw, 1.55rem); letter-spacing: -0.01em; }
-  .hero-path small { @apply font-mono text-text-muted transition-colors duration-fast ease-system; font-size: clamp(0.72rem, 0.85vw, 0.9rem); }
-  .hero-path li:hover small { @apply text-accent; }
-  
-  @keyframes flow-in { from { opacity: 0; transform: translateY(4px); } }
-  @keyframes flow-draw { from { transform: scaleX(0); } }
+
+  .sig-shell { fill: theme("colors.bg-card"); stroke: theme("colors.line-strong"); stroke-width: 2; }
+  .sig-seg { fill: none; stroke: theme("colors.accent"); stroke-width: 9; animation: sig-on theme("transitionDuration.base") theme("transitionTimingFunction.system") backwards; animation-delay: calc(0.3s + var(--i) * 0.09s); }
+  .sig-wire { fill: none; stroke: theme("colors.line-strong"); stroke-width: 1.5; }
+  .sig-node { fill: theme("colors.bg-elevated"); stroke: theme("colors.accent"); stroke-width: 2; animation: sig-on theme("transitionDuration.base") theme("transitionTimingFunction.system") backwards; animation-delay: calc(0.5s + var(--i) * 0.07s); }
+  .sig-core { fill: theme("colors.accent"); }
+  .sig-pulse { fill: none; stroke: theme("colors.accent"); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 14 100; animation: sig-flow 2.4s linear infinite; animation-delay: calc(var(--i) * -0.6s); }
+  .sig-num { @apply font-display font-extrabold; fill: theme("colors.text-main"); font-size: 40px; text-anchor: middle; }
+  .sig-num-dark { fill: theme("colors.bg-dark"); font-size: 30px; }
+  .sig-src { @apply font-mono; fill: theme("colors.text-muted"); font-size: 18px; text-anchor: end; }
+  @media (max-width: 767px) { .sig-src { display: none; } }
+
+  @keyframes sig-on { from { opacity: 0; } }
+  @keyframes sig-flow { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -100; } }
+  @keyframes sig-bus-x { to { background-position: 14px 0; } }
+  @keyframes sig-bus-y { to { background-position: 0 14px; } }
   @media (prefers-reduced-motion: reduce) {
-    .hero h1, .hero-path li, .hero-path li::after { animation: none; }
+    .hero h1, .sig-seg, .sig-node, .sig-bus { animation: none; }
+    .sig-pulse { display: none; }
   }
-  @media (max-width: 640px) {
-    .hero-path { @apply grid-cols-2 gap-y-7; }
-    .hero-path li:nth-child(2n) { @apply pr-0; }
-    .hero-path li:nth-child(2n)::after { @apply hidden; }
+
+  /* -------- hero: todo en una pantalla -------- */
+  /* los botones van antes del diagrama; el diagrama cierra el hero */
+  .hero .hero-tagline { @apply mt-0 pt-0 mb-5; }
+  .hero .signal { @apply mt-10 mb-0; }
+
+  /* en escritorio los tamaños dependen también del alto de la ventana */
+  @media (min-width: 1024px) {
+    .hero { padding-top: clamp(1.25rem, 5svh, 3.5rem); padding-bottom: clamp(1rem, 3svh, 2rem); }
+    .hero .eyebrow { margin-bottom: clamp(0.5rem, 2svh, 1.25rem); }
+    .hero h1 { font-size: min(calc((100vw - 2 * theme("spacing.pad")) / 9.9), 17svh, 11rem); margin-bottom: clamp(0.75rem, 2.5svh, 1.5rem); }
+    .hero .signal { @apply mt-auto py-4; }
+    .hero .signal .sig-station svg { height: clamp(64px, 11svh, 112px); margin-bottom: 0.5rem; }
+    .hero .signal .sig-bus { margin-top: calc(clamp(64px, 11svh, 112px) / 2 - 1px); }
+  }
+  /* portátiles bajos: se ocultan los subtítulos del diagrama */
+  @media (min-width: 1024px) and (max-height: 740px) {
+    .hero .signal .sig-sub { @apply hidden; }
+    .hero .signal { @apply py-3; }
   }
 
   /* -------- metrics -------- */
@@ -327,17 +371,62 @@
     .proof-row { @apply grid-cols-1; }
   }
 
-  /* -------- stack -------- */
-  .stack-grid { @apply grid gap-x-12 gap-y-12; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-  .stack-block { @apply flex flex-col border-t border-line-strong pt-5; }
-  .stack-head { @apply mb-4; }
-  .stack-tag { @apply font-mono text-[0.72rem] uppercase text-accent block mb-1; letter-spacing: 0.08em; }
-  .stack-note { @apply text-[0.8rem] text-text-subtle; }
-  .stack-list { @apply list-none flex flex-wrap gap-x-5 gap-y-1; }
-  .stack-list li { @apply font-display font-semibold text-white; font-size: clamp(1.2rem, 2vw, 1.55rem); letter-spacing: -0.01em; line-height: 1.3; }
-  .stack-sub-label { @apply font-mono text-[0.65rem] uppercase text-text-subtle mt-5 mb-1.5; letter-spacing: 0.12em; }
-  .stack-list-secondary li { @apply font-mono font-normal text-text-muted text-[0.82rem]; letter-spacing: 0; }
-  @media (min-width: 1024px) { .stack-block:first-child { grid-column: span 2; } }
+  /* -------- stack en capas -------- */
+  /* sin JS: lista simple */
+  .stack-list { @apply flex flex-col gap-8; }
+  .stack-block { @apply border-t border-line-strong pt-5; }
+  #sistemas.layers-ready .stack-list { @apply hidden; }
+
+  .stack-tag { @apply font-display font-extrabold text-white; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.15; }
+  .stack-note { @apply text-accent font-mono text-[0.8rem] mt-2; }
+  .stack-context { @apply mt-4 text-[0.95rem]; }
+  .stack-evidence { @apply list-none flex flex-col gap-3 mt-6 text-text-main; }
+  .stack-evidence li { @apply border-l-2 border-accent pl-4; }
+  .stack-chips { @apply list-none flex flex-wrap gap-2 mt-8 pt-5 border-t border-line-subtle; }
+  .stack-chips li { @apply font-display font-semibold text-white text-[1rem]; }
+  .stack-chips .chip-formacion { @apply text-text-muted underline decoration-dashed underline-offset-4; }
+
+  .layers { @apply grid grid-cols-1 gap-x-16 gap-y-10 items-center; }
+  @media (min-width: 900px) { .layers { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); } }
+
+  /* cada botón es una fila; su placa sobresale y se apila sobre la siguiente */
+  .layers-stack { @apply flex flex-col py-8; --plate: 130px; --row: 48px; }
+  @media (min-width: 640px) { .layers-stack { --plate: 220px; --row: 62px; } }
+  .layer {
+    @apply relative flex items-center gap-4 w-full p-0 text-left transition-transform duration-base ease-system;
+    height: var(--row);
+  }
+  .layer.is-above { transform: translateY(-18px); }
+  .layer.is-below { transform: translateY(18px); }
+  .layer-plate {
+    @apply flex-shrink-0 overflow-visible pointer-events-none transition-transform duration-base ease-system;
+    width: var(--plate);
+    height: calc(var(--plate) * 0.52);
+  }
+  .layer-plate path { stroke: theme("colors.line-strong"); stroke-width: 1.5; stroke-linejoin: round; transition: fill theme("transitionDuration.base"), stroke theme("transitionDuration.base"); }
+  .plate-top { fill: theme("colors.bg-card"); }
+  .plate-left { fill: theme("colors.bg-elevated"); }
+  .plate-right { fill: theme("colors.bg-dark"); }
+  .layer-plate .plate-trace { fill: none; }
+  .layer[data-kind="formacion"] path { stroke-dasharray: 5 4; }
+  .layer:hover .layer-plate path { stroke: theme("colors.accent"); }
+  .layer[aria-selected="true"] .layer-plate { transform: translateX(14px); }
+  .layer[aria-selected="true"] path { stroke: theme("colors.accent"); }
+  .layer[aria-selected="true"] .plate-top { fill: theme("colors.accent"); }
+  .layer[aria-selected="true"] .plate-left { fill: theme("colors.accent-strong"); }
+  .layer[aria-selected="true"] .plate-trace { fill: none; stroke: theme("colors.bg-dark"); stroke-width: 2.5; }
+  .layer-label {
+    @apply relative flex-1 min-w-0 ml-3 py-2 border-b border-line-subtle font-mono text-[0.85rem] text-text-muted transition-colors duration-fast ease-system;
+  }
+  .layer:hover .layer-label, .layer[aria-selected="true"] .layer-label { @apply text-white; }
+  .layer-fill { @apply absolute left-0 -bottom-px w-full h-0.5 bg-accent origin-left; transform: scaleX(0); }
+
+  /* todos los paneles en la misma celda: solo se ve el activo y la altura no salta */
+  .layers-panels { @apply grid min-w-0; }
+  .layer-panel { grid-area: 1 / 1; @apply invisible opacity-0 bg-bg-card border border-line-strong rounded-sm shadow-elevated; padding: clamp(1.5rem, 4vw, 2.5rem); transform: translateX(16px); }
+  .layer-panel.is-active { @apply visible opacity-100; transform: none; transition: opacity theme("transitionDuration.base"), transform theme("transitionDuration.base") theme("transitionTimingFunction.system"); }
+  .layers-toggle { @apply justify-self-start rounded-sm border border-line-strong px-3 py-1.5 font-mono text-[0.72rem] text-text-muted; }
+  .layers-toggle:hover { @apply border-accent text-accent; }
 
   /* -------- casos -------- */
 
@@ -446,6 +535,80 @@
   .legend-dot-puesto { @apply bg-accent; }
   .legend-dot-formacion { @apply border-2 border-accent; }
 
+  /* -------- trayectoria interactiva (escritorio) -------- */
+  .exp { @apply hidden; }
+  @media (min-width: 1024px) {
+    #registro.exp-ready .timeline { @apply hidden; }
+    #registro.exp-ready .exp { @apply block; }
+  }
+
+  .exp-tabs { @apply flex gap-2 mb-10; }
+  .exp-tab {
+    @apply relative flex-1 min-w-0 overflow-hidden rounded-sm border border-line-strong px-2.5 py-3 text-left font-mono text-[0.74rem] text-text-muted transition-colors duration-fast ease-in;
+  }
+  .exp-tab::before { content: ""; @apply inline-block w-2 h-2 mr-2 rounded-full align-middle border border-accent; }
+  .exp-tab[data-kind="puesto"]::before { @apply bg-accent; }
+  .exp-tab:hover { @apply text-white border-accent; }
+  .exp-tab.is-active { @apply text-white border-accent bg-bg-card; }
+  .exp-tab-label { @apply inline-block align-middle truncate; max-width: calc(100% - 1.1rem); }
+  .exp-tab-fill { @apply absolute left-0 bottom-0 w-full h-0.5 bg-accent origin-left; transform: scaleX(0); }
+
+  .exp-stage { @apply relative grid items-center; grid-template-columns: minmax(0, 30%) 200px minmax(0, 1fr); column-gap: 4rem; min-height: 26rem; }
+  .exp-lines { @apply absolute inset-0 w-full h-full pointer-events-none overflow-visible; }
+  .exp-lines path {
+    fill: none;
+    stroke: color-mix(in srgb, theme("colors.accent") 55%, transparent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: exp-draw 0.6s theme("transitionTimingFunction.system") backwards;
+    animation-delay: calc(0.3s + var(--i) * 0.08s);
+  }
+  .exp-left { @apply relative flex flex-col gap-3; }
+  .exp-right { @apply relative flex flex-col gap-3 self-stretch justify-center; }
+  .exp-card {
+    @apply rounded-sm border border-line-strong bg-bg-card px-5 py-4;
+    animation: exp-in 0.5s theme("transitionTimingFunction.system") backwards;
+  }
+  .exp-left .exp-card:nth-child(1) { animation-delay: 0.05s; }
+  .exp-left .exp-card:nth-child(2) { animation-delay: 0.12s; }
+  .exp-left .exp-card:nth-child(3) { animation-delay: 0.19s; }
+  .exp-left .exp-card:nth-child(4) { animation-delay: 0.26s; }
+  .exp-name h3 { @apply font-display font-semibold text-white text-[1.2rem] leading-snug; font-stretch: 100%; }
+  .exp-org p { @apply text-text-muted; }
+  .exp-dates time { @apply font-mono text-[0.8rem] text-accent; }
+  .exp-desc p { @apply text-[0.88rem] leading-relaxed text-text-muted; }
+  .exp-label { @apply font-mono text-[0.66rem] uppercase text-text-subtle mb-3; letter-spacing: 0.12em; }
+  .exp-result { @apply flex flex-col justify-center px-7 py-6; min-height: 14rem; animation-delay: 0.6s; }
+  .exp-result ul { @apply list-none flex flex-col gap-3; }
+  .exp-result li {
+    @apply relative pl-5 font-display font-semibold text-white;
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .exp-result li::before { content: ""; @apply absolute left-0 top-[0.6em] w-2 h-2 rounded-full bg-accent; }
+  .exp-result p { @apply text-[1rem] leading-relaxed text-text-main; }
+  .exp-stack { animation-delay: 0.75s; }
+  .exp-chips { @apply flex flex-wrap gap-2; }
+
+  .exp-hub { @apply relative w-[200px] h-[200px] flex items-center justify-center; }
+  .exp-hub svg { @apply absolute inset-0 w-full h-full; }
+  .exp-ring-track { fill: none; stroke: theme("colors.line-strong"); stroke-width: 1.5; }
+  .exp-ring { fill: none; stroke: theme("colors.accent"); stroke-width: 3; stroke-linecap: round; }
+  .exp-photo { @apply rounded-full object-cover w-[160px] h-[160px] border-[3px] border-line-strong; filter: grayscale(1) contrast(1.05); }
+  .exp-photo.pop { animation: exp-pop 0.6s theme("transitionTimingFunction.system") 0.25s backwards; }
+
+  .exp-toggle {
+    @apply mt-8 rounded-sm border border-line-strong px-3 py-1.5 font-mono text-[0.72rem] text-text-muted transition-colors duration-fast ease-in;
+  }
+  .exp-toggle:hover { @apply border-accent text-accent; }
+
+  @keyframes exp-in { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes exp-draw { from { stroke-dashoffset: 1; } }
+  @keyframes exp-pop { from { opacity: 0; transform: scale(0.88); } }
+
   /* -------- registro / contact -------- */
 
 
@@ -550,4 +713,3 @@
   .btn-top:hover { @apply bg-accent text-bg-dark; }
   .btn-top:active { transform: scale(0.9); transition: transform 100ms ease-out; }
 }
-

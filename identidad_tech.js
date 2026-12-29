@@ -184,6 +184,336 @@
     }
   }
 
+  /* ============ TRAYECTORIA INTERACTIVA (ESCRITORIO) ============ */
+  (function initExperiencia() {
+    const section = document.getElementById("registro");
+    const timeline = section && section.querySelector(".timeline");
+    if (!timeline) return;
+
+    const DURATION = 8000;
+    const RING_R = 76;
+    const RING_C = 2 * Math.PI * RING_R;
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    const items = [...timeline.querySelectorAll(".timeline-entry")].map((li) => {
+      const h3 = li.querySelector("h3");
+      const [name, ...rest] = h3.textContent.trim().split(" - ");
+      const org = h3.dataset.org || rest.join(" - ");
+      let desc = li.querySelector("p").textContent.replace(/\s+/g, " ").trim();
+      if (org && desc.startsWith(org)) desc = desc.slice(org.length).replace(/^[\s.]+/, "");
+      return {
+        kind: li.dataset.kind,
+        short: h3.dataset.short || name,
+        name,
+        org,
+        dates: li.querySelector("time").textContent.trim(),
+        desc,
+        result: h3.dataset.result ? h3.dataset.result.split("|").map((r) => r.trim()) : [],
+        stack: [...li.querySelectorAll(".timeline-chips .chip")].map((c) => c.textContent.trim()),
+        img: h3.dataset.img || "resources/avatar2.png",
+      };
+    });
+    if (!items.length) return;
+
+    const root = document.createElement("div");
+    root.className = "exp";
+    root.innerHTML = `
+      <div class="exp-tabs" role="tablist" aria-label="Formación y puestos de trabajo">
+        ${items.map((it, i) => `<button type="button" role="tab" class="exp-tab" id="exp-tab-${i}" aria-controls="exp-panel" data-kind="${it.kind}" title="${esc(it.name)}"><span class="exp-tab-label">${esc(it.short)}</span><span class="exp-tab-fill"></span></button>`).join("")}
+      </div>
+      <div class="exp-stage" id="exp-panel" role="tabpanel">
+        <svg class="exp-lines" aria-hidden="true"></svg>
+        <div class="exp-left"></div>
+        <div class="exp-hub" aria-hidden="true">
+          <svg viewBox="0 0 160 160"><circle class="exp-ring-track" cx="80" cy="80" r="${RING_R}"/><circle class="exp-ring" cx="80" cy="80" r="${RING_R}" transform="rotate(-90 80 80)"/></svg>
+          <img class="exp-photo" alt="" src="${items[0].img}">
+        </div>
+        <div class="exp-right"></div>
+      </div>
+      <button type="button" class="exp-toggle" aria-pressed="false">Pausar rotación</button>`;
+    timeline.after(root);
+    section.classList.add("exp-ready");
+
+    const tabs = [...root.querySelectorAll(".exp-tab")];
+    const stage = root.querySelector(".exp-stage");
+    const left = root.querySelector(".exp-left");
+    const right = root.querySelector(".exp-right");
+    const lines = root.querySelector(".exp-lines");
+    const hub = root.querySelector(".exp-hub");
+    const photo = root.querySelector(".exp-photo");
+    const ring = root.querySelector(".exp-ring");
+    const toggle = root.querySelector(".exp-toggle");
+    ring.style.strokeDasharray = RING_C;
+
+    let current = 0;
+    let ringAnim = null;
+    let fillAnim = null;
+    let userPaused = prefersReducedMotion;
+    let hovering = false;
+    let visible = false;
+    let started = false;
+
+    const card = (cls, label, body) =>
+      `<div class="exp-card ${cls}">${label ? `<p class="exp-label">${label}</p>` : ""}${body}</div>`;
+
+    function render(i) {
+      const it = items[i];
+      const hasResult = it.result.length > 0;
+      left.innerHTML =
+        card("exp-name", "", `<h3>${esc(it.name)}</h3>`) +
+        (it.org ? card("exp-org", "", `<p>${esc(it.org)}</p>`) : "") +
+        card("exp-dates", "", `<time>${esc(it.dates)}</time>`) +
+        (hasResult ? card("exp-desc", "", `<p>${esc(it.desc)}</p>`) : "");
+      right.innerHTML =
+        card(
+          "exp-result",
+          hasResult ? "Resultado" : "Descripción",
+          hasResult ? `<ul>${it.result.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : `<p>${esc(it.desc)}</p>`
+        ) +
+        (it.stack.length
+          ? card("exp-stack", "Tecnologías", `<div class="exp-chips">${it.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>`)
+          : "");
+      photo.src = it.img;
+      photo.classList.remove("pop");
+      void photo.offsetWidth;
+      photo.classList.add("pop");
+    }
+
+    function drawLines(replay) {
+      const s = stage.getBoundingClientRect();
+      if (!s.width) return;
+      const h = hub.getBoundingClientRect();
+      const hubL = h.left - s.left;
+      const hubR = h.right - s.left;
+      const hubY = h.top - s.top + h.height / 2;
+      const cx = hubL - 48;
+      const d = [];
+      left.querySelectorAll(".exp-card").forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const x = r.right - s.left;
+        const y = r.top - s.top + r.height / 2;
+        const k = (cx - x) * 0.55;
+        d.push(`M${x} ${y}C${x + k} ${y} ${cx - k * 0.6} ${hubY} ${cx} ${hubY}`);
+      });
+      d.push(`M${cx} ${hubY}H${hubL}`);
+      const t = right.querySelector(".exp-result").getBoundingClientRect();
+      const tx = t.left - s.left - 6;
+      const ty = t.top - s.top + t.height / 2;
+      d.push(`M${hubR} ${hubY}C${hubR + 50} ${hubY} ${tx - 50} ${ty} ${tx} ${ty}`);
+      d.push(`M${tx - 9} ${ty - 5}L${tx} ${ty}L${tx - 9} ${ty + 5}`);
+      lines.setAttribute("viewBox", `0 0 ${s.width} ${s.height}`);
+      if (replay || lines.children.length !== d.length) {
+        lines.innerHTML = d.map((p, n) => `<path d="${p}" pathLength="1" style="--i:${n}"/>`).join("");
+      } else {
+        [...lines.children].forEach((p, n) => p.setAttribute("d", d[n]));
+      }
+    }
+
+    function sync() {
+      const run = !userPaused && !hovering && visible && !document.hidden;
+      [ringAnim, fillAnim].forEach((a) => {
+        if (!a || a.playState === "finished") return;
+        if (run) a.play();
+        else a.pause();
+      });
+    }
+
+    function startProgress() {
+      if (ringAnim) ringAnim.cancel();
+      if (fillAnim) fillAnim.cancel();
+      const fill = tabs[current].querySelector(".exp-tab-fill");
+      ringAnim = ring.animate([{ strokeDashoffset: RING_C }, { strokeDashoffset: 0 }], { duration: DURATION, easing: "linear", fill: "forwards" });
+      fillAnim = fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: DURATION, easing: "linear", fill: "forwards" });
+      ringAnim.onfinish = () => go(current + 1);
+      sync();
+    }
+
+    function go(i) {
+      started = true;
+      current = (i + items.length) % items.length;
+      tabs.forEach((t, n) => {
+        const on = n === current;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        t.classList.toggle("is-active", on);
+      });
+      stage.setAttribute("aria-labelledby", "exp-tab-" + current);
+      render(current);
+      requestAnimationFrame(() => drawLines(true));
+      startProgress();
+    }
+
+    tabs.forEach((t, n) => {
+      t.addEventListener("click", () => go(n));
+      t.addEventListener("keydown", (e) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        let target = null;
+        if (move) target = (n + move + items.length) % items.length;
+        else if (e.key === "Home") target = 0;
+        else if (e.key === "End") target = items.length - 1;
+        if (target === null) return;
+        e.preventDefault();
+        go(target);
+        tabs[target].focus();
+      });
+    });
+
+    toggle.addEventListener("click", () => {
+      userPaused = !userPaused;
+      toggle.setAttribute("aria-pressed", userPaused);
+      toggle.textContent = userPaused ? "Reanudar rotación" : "Pausar rotación";
+      sync();
+    });
+    toggle.setAttribute("aria-pressed", userPaused);
+    if (userPaused) toggle.textContent = "Reanudar rotación";
+
+    root.addEventListener("mouseenter", () => { hovering = true; sync(); });
+    root.addEventListener("mouseleave", () => { hovering = false; sync(); });
+    root.addEventListener("focusin", () => { hovering = true; if (!started) go(0); sync(); });
+    root.addEventListener("focusout", () => { hovering = false; sync(); });
+    document.addEventListener("visibilitychange", sync);
+
+    tabs.forEach((t, n) => { t.tabIndex = n === 0 ? 0 : -1; });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !started) go(0);
+        sync();
+      }, { threshold: 0.35 }).observe(root);
+    } else {
+      visible = true;
+      go(0);
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(() => { if (started) drawLines(false); }).observe(stage);
+  })();
+
+  /* ============ STACK EN CAPAS ============ */
+  (function initStack() {
+    const section = document.getElementById("sistemas");
+    const list = section && section.querySelector(".stack-list");
+    const blocks = list ? [...list.querySelectorAll(".stack-block")] : [];
+    if (!blocks.length) return;
+
+    const DURATION = 8000;
+    const PLATE = `<svg class="layer-plate" viewBox="0 0 200 104" aria-hidden="true">
+      <path class="plate-left" d="M4 46L100 88V100L4 58Z"/>
+      <path class="plate-right" d="M100 88L196 46V58L100 100Z"/>
+      <path class="plate-top" d="M100 4L196 46L100 88L4 46Z"/>
+      <path class="plate-trace" d="M52 46L82 59L112 46L134 56M82 34L112 47M112 26L148 42"/>
+    </svg>`;
+
+    const el = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    };
+
+    const root = el("div", "layers");
+    const tablist = el("div", "layers-stack");
+    tablist.setAttribute("role", "tablist");
+    tablist.setAttribute("aria-label", "Capas tecnológicas");
+    tablist.setAttribute("aria-orientation", "vertical");
+    const panels = el("div", "layers-panels");
+    const toggle = el("button", "layers-toggle");
+    toggle.type = "button";
+
+    const layers = blocks.map((block, i) => {
+      const tab = el("button", "layer");
+      tab.type = "button";
+      tab.id = "layer-tab-" + i;
+      tab.dataset.kind = block.dataset.kind;
+      tab.style.zIndex = blocks.length - i;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "layer-panel-" + i);
+      tab.innerHTML = PLATE;
+      const label = el("span", "layer-label", block.dataset.short);
+      const fill = el("span", "layer-fill");
+      label.append(fill);
+      tab.append(label);
+      tablist.append(tab);
+
+      const panel = block.cloneNode(true);
+      panel.className = "layer-panel";
+      panel.id = "layer-panel-" + i;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+      panels.append(panel);
+      return { tab, panel, fill };
+    });
+
+    root.append(tablist, panels, toggle);
+    list.after(root);
+    section.classList.add("layers-ready");
+
+    let current = layers.findIndex(({ tab }) => tab.dataset.kind === "puesto");
+    let anim = null;
+    let userPaused = prefersReducedMotion;
+    let hovering = false;
+    let focused = false;
+    let visible = !("IntersectionObserver" in window);
+
+    function sync() {
+      const run = !userPaused && !hovering && !focused && visible && !document.hidden;
+      if (anim && anim.playState !== "finished") {
+        if (run) anim.play();
+        else anim.pause();
+      }
+      toggle.textContent = userPaused ? "Reanudar rotación" : "Pausar rotación";
+    }
+
+    function go(i) {
+      if (anim) anim.cancel();
+      current = (i + layers.length) % layers.length;
+      layers.forEach(({ tab, panel }, n) => {
+        const on = n === current;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        tab.classList.toggle("is-above", n < current);
+        tab.classList.toggle("is-below", n > current);
+        panel.classList.toggle("is-active", on);
+      });
+      anim = layers[current].fill.animate(
+        [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+        { duration: DURATION, easing: "linear", fill: "forwards" }
+      );
+      anim.onfinish = () => go(current + 1);
+      sync();
+    }
+
+    layers.forEach(({ tab }, n) => {
+      tab.addEventListener("click", () => go(n));
+      tab.addEventListener("keydown", (e) => {
+        const target = { ArrowDown: n + 1, ArrowUp: n - 1, ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: layers.length - 1 }[e.key];
+        if (target === undefined) return;
+        e.preventDefault();
+        go(target);
+        layers[current].tab.focus();
+      });
+    });
+
+    toggle.addEventListener("click", () => {
+      userPaused = !userPaused;
+      sync();
+    });
+    [tablist, panels].forEach((zone) => {
+      zone.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; sync(); } });
+      zone.addEventListener("pointerleave", () => { hovering = false; sync(); });
+      zone.addEventListener("focusin", (e) => { focused = e.target.matches(":focus-visible"); sync(); });
+      zone.addEventListener("focusout", () => { focused = false; sync(); });
+    });
+    document.addEventListener("visibilitychange", sync);
+
+    go(current);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }, { threshold: 0.25 }).observe(root);
+    }
+  })();
+
   /* ============ ACORDEÓN DE PROYECTOS ============ */
   document.querySelectorAll(".case").forEach((caseEl) => {
     const summaryBtn = caseEl.querySelector(".case-summary");
@@ -328,8 +658,6 @@
     });
   }
 })();
-
-
 
 (function () {
   "use strict";
