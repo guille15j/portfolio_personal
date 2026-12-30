@@ -185,7 +185,6 @@
   }
 
   /* ============ TRAYECTORIA INTERACTIVA (ESCRITORIO) ============ */ 
-
   (function initExperiencia() {
     const section = document.getElementById("registro");
     const timeline = section && section.querySelector(".timeline");
@@ -386,6 +385,52 @@
       go(0);
     }
     if ("ResizeObserver" in window) new ResizeObserver(() => { if (started) drawLines(false); }).observe(stage);
+  })();
+
+/* ============ SOBRE MÍ ============ */
+  (function initSobreMi() {
+    const section = document.getElementById("sobre-mi");
+    const thread = section && section.querySelector(".ab-thread");
+    if (!thread) return;
+
+    const svg = thread.querySelector(".ab-knot");
+    const wide = window.matchMedia("(min-width: 1024px)");
+
+    /* espectro: ruido alto y rápido al principio, pulso bajo y lento al final;
+       en escritorio corre en horizontal y en móvil en vertical */
+    function drawSpectrum() {
+      const box = svg.getBoundingClientRect();
+      const horizontal = wide.matches;
+      const length = horizontal ? box.width : box.height;
+      const cross = horizontal ? box.height : box.width;
+      if (!length) return;
+      const step = 9;
+      const count = Math.floor(length / step);
+      let bars = "";
+      for (let i = 0; i < count; i++) {
+        const p = i / (count - 1);
+        const noise = 0.3 + 0.7 * Math.abs(Math.sin(i * 12.9898) * Math.cos(i * 4.1414));
+        const wave = 0.5 + 0.5 * Math.sin(i * 0.35);
+        const chaos = Math.pow(Math.max(0, 1 - p / 0.85), 1.3);
+        const size = Math.max(5, cross * (chaos * noise + (1 - chaos) * (0.08 + 0.1 * wave)));
+        const pos = i * step;
+        const start = (cross - size) / 2;
+        const rect = horizontal
+          ? `x="${pos}" y="${start}" width="4" height="${size}"`
+          : `x="${start}" y="${pos}" width="${size}" height="4"`;
+        const time = (0.45 + p * 2.2).toFixed(2);
+        const delay = horizontal ? p : p * 0.8;
+        bars += `<rect ${rect} rx="2" style="animation-duration:${time}s;animation-delay:-${(noise + delay).toFixed(2)}s"/>`;
+      }
+      const end = horizontal ? `x2="${length}" y2="0"` : `x2="0" y2="${length}"`;
+      svg.classList.toggle("is-horizontal", horizontal);
+      svg.innerHTML = `<defs><linearGradient id="ab-mood" gradientUnits="userSpaceOnUse" x1="0" y1="0" ${end}>
+        <stop offset="0" class="ab-stop-noise"/><stop offset="0.4" class="ab-stop-mid"/><stop offset="0.8" class="ab-stop-calm"/>
+      </linearGradient></defs><g fill="url(#ab-mood)">${bars}</g>`;
+    }
+
+    drawSpectrum();
+    if ("ResizeObserver" in window) new ResizeObserver(drawSpectrum).observe(thread);
   })();
 
 /* ============ STACK EN CAPAS ============ */
@@ -611,6 +656,7 @@
     }
 
   })();
+
   /* ============ ACORDEÓN DE PROYECTOS ============ */
   document.querySelectorAll(".case").forEach((caseEl) => {
     const summaryBtn = caseEl.querySelector(".case-summary");
@@ -637,6 +683,13 @@
     });
   });
 
+  document.querySelectorAll("[data-open-case]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const caso = document.querySelector(link.getAttribute("href"));
+      if (caso && caso.dataset.open !== "true") caso.querySelector(".case-summary").click();
+    });
+  });
+  
   /* ============ BOTÓN VOLVER ARRIBA ============ */
   const btnTop = document.getElementById("btnTop");
   if (btnTop) {

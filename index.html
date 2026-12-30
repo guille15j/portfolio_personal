@@ -20,8 +20,6 @@
 </head>
 <body>
 
-
-
 <div class="toast" id="toast" role="status" aria-live="polite">
   <p class="toast-title" id="toastTitle">SISTEMA</p>
   <p class="toast-body" id="toastBody">Notificación del sistema.</p>
@@ -30,10 +28,11 @@
 <div class="nav-wrap">
   <a href="#top" class="nav-mark">GS<span class="nav-mark-dot">.</span></a>
   <nav id="mainNav" aria-label="Navegación principal">
-    <a href="#sobre-mi" class="nav-link">Sobre mí</a>
     <a href="#casos" class="nav-link">Proyectos</a>
-    <a href="#sistemas" class="nav-link">Stack</a>
     <a href="#registro" class="nav-link">Trayectoria</a>
+    <a href="#titulos" class="nav-link">Títulos</a>
+    <a href="#sistemas" class="nav-link">Stack</a>
+    <a href="#sobre-mi" class="nav-link">Sobre mí</a>
     <a href="#canal" class="nav-link nav-link-cta">Contacto</a>
   </nav>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
@@ -42,8 +41,6 @@
 </div>
 
 <main id="top">
-
-
   <!-- HERO  -->
   <header class="hero">
     <div class="hero-bg" aria-hidden="true">
@@ -121,43 +118,6 @@
     </div>
   </section> -->
 
-  <!-- SOBRE MÍ -->
-  <section id="sobre-mi" class="section reveal">
-    <div class="section-head">
-      <h2>Un perfil que se adapta sin perder el rumbo</h2>
-    </div>
-
-    <div class="about-grid">
-      <figure class="about-photo ">
-        <img src="resources/avatar2.png" alt="Fotografía de Guillermo Santos Sánchez" loading="lazy">
-      </figure>
-
-      <div class="">
-        <p>
-          Soy Guillermo Santos, desarrollador backend formado en Java, C/C++ y Docker. Empecé en la programación por pura curiosidad; con el tiempo, esa curiosidad se convirtió en una forma de trabajar: entender, estructurar y construir con intención.
-        </p>
-        <p>
-          La docencia me enseñó a explicar y a dividir problemas sin perder precisión, una habilidad que aplico cada vez que diseño un sistema. Cuando no estoy programando, dibujo o experimento con robótica. Mi trabajo combina estructura cuando hace falta y rapidez cuando el producto lo pide.
-        </p>
-        <div class="proof-row">
-          <div class="proof ">
-            <span class="proof-tag">Adaptabilidad</span>
-            <i>Si el proyecto cambia a mitad de camino, reajusto el enfoque sin perder lo construido.</i>
-          </div>
-          <div class="proof ">
-            <span class="proof-tag">Foco</span>
-            <i>Con varios frentes abiertos, muevo primero la pieza que abre el resto del proyecto.</i>
-          </div>
-        </div>
-        <p class="contact-inline">
-          <a href="https://www.linkedin.com/in/guillermosant" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <span class="sep">·</span>
-          <a href="https://github.com/guille15j" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
   <!-- PROYECTOS / CASOS DE ESTUDIO -->
   <section id="casos" class="section reveal section-alt">
     <div class="section-head">
@@ -174,7 +134,7 @@
 
     <div class="cases-list">
 
-      <article class="case" data-open="false">
+      <article class="case" id="caso-focusbot" data-open="false">
         <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-01">
           <div class="case-summary-main">
             <div>
@@ -202,7 +162,7 @@
             </div>
             <div class="flow-step">
               <span class="flow-label">Lo que lo complicaba</span>
-              <p>La solución debía sacar la gestión del tiempo fuera del teléfono mediante un sistema IoT completo sincronizado en tiempo real.</p>
+              <p>La solución debía sacar la gestión del tiempo fuera del teléfono mediante un sistema IoT completo sincronizado en tiempo real. Tenía 3 meses y casi todo era nuevo para mí: Python/Flask, React Native con Expo, la placa y sus componentes.</p>
             </div>
             <div class="flow-step">
               <span class="flow-label">Qué hice</span>
@@ -571,6 +531,150 @@
     </div>
   </section>
 
+  <!-- TRAYECTORIA -->
+  <section id="registro" class="section reveal">
+    <div class="section-head">
+      <h2>Formación y puestos de trabajo</h2>
+      <div class="timeline-legend">
+        <span class="legend-item"><span class="legend-dot legend-dot-puesto"></span>Puesto de trabajo</span>
+        <span class="legend-item"><span class="legend-dot legend-dot-formacion"></span>Formación</span>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      <li class="timeline-entry" data-kind="formacion">
+        <div class="timeline-meta">
+          <span class="chip chip-formacion">Formación</span>
+          <time>2018 - 2023</time>
+        </div>
+        <h3 data-short="UPM" data-org="Universidad Politécnica de Madrid (UPM)" data-result="180 ECTS cursados|Base en redes TCP/IP y C/Java">Ingeniería Telemática y Electrónica</h3>
+        <p>Fundamentos de red, protocolos y electrónica aplicados al diagnóstico de fallos y diseño de sistemas.</p>
+        <div class="timeline-chips">
+          <span class="chip">C</span><span class="chip">Java</span><span class="chip">TCP/IP</span><span class="chip">Electrónica</span>
+        </div>
+      </li>
+
+      <li class="timeline-entry" data-kind="puesto">
+        <div class="timeline-meta">
+          <span class="chip chip-puesto">Puesto</span>
+          <time>2023 - 2025</time>
+        </div>
+        <h3 data-short="Equipo UPM" data-org="FGUPM Campamento Tecnológico UPM" data-result="Equipo de 7 personas|Entregas cortas con Daily Scrum">Jefe de Equipo Técnico</h3>
+        <p>Coordinación de proyectos educativos tecnológicos con ciclos iterativos y seguimiento diario.</p>
+        <div class="timeline-chips">
+          <span class="chip">Scrum</span><span class="chip">Daily Scrum</span><span class="chip">Liderazgo técnico</span>
+        </div>
+      </li>
+
+      <li class="timeline-entry" data-kind="puesto">
+        <div class="timeline-meta">
+          <span class="chip chip-puesto">Puesto</span>
+          <time>2024 - 2025</time>
+        </div>
+        <h3 data-short="Telemetría" data-org="Green Foaling Spain UPM" data-result="0% pérdida de paquetes|Hash en tránsito de datos sensibles">Técnico de Control y Telemetría</h3>
+        <p>Broker MQTT en nodo local (C++), ajuste de frecuencias y resolución de caídas de señal en tiempo real.</p>
+        <div class="timeline-chips">
+          <span class="chip">MQTT</span><span class="chip">C++</span><span class="chip">RS-232 / UART</span><span class="chip">Scrum</span>
+        </div>
+      </li>
+
+      <li class="timeline-entry" data-kind="formacion">
+        <div class="timeline-meta">
+          <span class="chip chip-formacion">Formación</span>
+          <time>2024 - 2026</time>
+        </div>
+        <h3 data-short="DAM" data-org="IES Ítaca" data-result="TFG 10/10: FocusBot IoT|Backend, móvil y MQTT end-to-end">Grado Superior en Desarrollo de Aplicaciones Multiplataforma</h3>
+        <p>Arquitecturas REST, persistencia SQL/NoSQL y apps móviles; proyecto final con ESP32, Flask y MQTT.</p>
+        <div class="timeline-chips">
+          <span class="chip">Spring Boot</span><span class="chip">Kotlin</span><span class="chip">Flutter</span><span class="chip">REST APIs</span>
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">MongoDB</span>
+        </div>
+      </li>
+
+      <li class="timeline-entry" data-kind="puesto">
+        <div class="timeline-meta">
+          <span class="chip chip-puesto">Puesto</span>
+          <time>2025</time>
+        </div>
+        <h3 data-short="HelpDesk" data-org="PcComponentes" data-result="Pico de Black Friday cubierto|Trazabilidad en Zendesk y Talk Desk">HelpDesk (Campaña Black Friday)</h3>
+        <p>Gestión y escalado de incidencias de alto volumen manteniendo tiempos de respuesta y registro.</p>
+        <div class="timeline-chips">
+          <span class="chip">Zendesk</span><span class="chip">Talk Desk</span><span class="chip">Soporte</span>
+        </div>
+      </li>
+
+      <li class="timeline-entry" data-kind="puesto">
+        <div class="timeline-meta">
+          <span class="chip chip-puesto">Puesto</span>
+          <time>2026</time>
+        </div>
+        <h3 data-short="Data" data-org="Road To Data" data-result="4 fuentes en Palantir Foundry|KPIs listos para decisión de negocio">Analista de Datos (Prácticas)</h3>
+        <p>Pipelines ETL (GCP, AWS, Java, on-premise), componentes React en Workshop y entornos con Docker Compose.</p>
+        <div class="timeline-chips">
+          <span class="chip">Palantir Foundry</span><span class="chip">Docker Compose</span><span class="chip">React</span><span class="chip">Tableau</span><span class="chip">Power BI</span>
+        </div>
+      </li>
+
+      <li class="timeline-entry" data-kind="puesto">
+        <div class="timeline-meta">
+          <span class="chip chip-puesto">Puesto</span>
+          <time>2026</time>
+        </div>
+        <h3 data-short="Área UPM" data-org="FGUPM Campamento Tecnológico UPM" data-result="-90% gestión manual (6 h/sem)|13 talleres y 4 becarios tutorizados">Jefe de Área de Tecnología y Robótica</h3>
+        <p>2 apps web (Supabase/PostgreSQL) para inventario y registro, más dirección de 5 proyectos ESP32/Arduino.</p>
+        <div class="timeline-chips">
+          <span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">ESP32</span><span class="chip">Arduino</span>
+        </div>
+      </li>
+
+      <li class="timeline-entry" data-kind="formacion">
+        <div class="timeline-meta">
+          <span class="chip chip-formacion">Formación</span>
+          <time>2026 - Actualidad</time>
+        </div>
+        <h3 data-short="Pentesting" data-org="Tokio School / Nebrija" data-result="200 h (módulo 3/6)|Preparación eJPT y marcos normativos">Ciberseguridad Ofensiva: Auditoría y Pentesting</h3>
+        <p>Enumeración, explotación base y documentación de impacto alineada con ENS, NIS2 y RGPD.</p>
+        <div class="timeline-chips">
+          <span class="chip">Kali Linux</span><span class="chip">Pentesting</span><span class="chip">ENS</span><span class="chip">NIS2</span><span class="chip">RGPD</span>
+        </div>
+      </li>
+
+      <li class="timeline-entry" data-kind="puesto">
+        <div class="timeline-meta">
+          <span class="chip chip-puesto">Puesto</span>
+          <time>2026 - Actualidad</time>
+        </div>
+        <h3 data-short="Logiscool" data-org="Logiscool" data-result="9 alumnos activos|2 demos de IA segura presentadas">Profesor de programación e IA</h3>
+        <p>Docencia en bloques, Python y ciudadanía digital; demos de estudio con IA y mínimo privilegio.</p>
+        <div class="timeline-chips">
+          <span class="chip">Supabase</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">API Rest</span><span class="chip">JavaScript</span>
+        </div>
+      </li>
+
+      <li class="timeline-entry" data-kind="puesto">
+        <div class="timeline-meta">
+          <span class="chip chip-puesto">Puesto</span>
+          <time>2026 - Actualidad</time>
+        </div>
+        <h3 data-short="RIA" data-org="RIA" data-result="24 alumnos (11 NEE)|App propia de apoyo motivacional">Profesor extraescolar de Robótica y Ofimática</h3>
+        <p>Dinámicas inclusivas de robótica y ofimática respaldadas por una aplicación propia para alumnado con NEE.</p>
+        <div class="timeline-chips">
+          <span class="chip">Robótica</span><span class="chip">Ofimática</span><span class="chip">NEE</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- TITULOS -->
+  <section id="titulos" class="section reveal">
+    <div class="section-head">
+      <h2>Títulos y certificados</h2>
+    </div>
+
+    <div class="titulos-grid" id="titulosGrid"></div>
+    <div class="titulos-pager" id="titulosPager" role="group" aria-label="Paginación de títulos"></div>
+  </section>
+
   <!-- STACK -->
   <section id="sistemas" class="section reveal section-alt">
     <div class="section-head">
@@ -719,148 +823,26 @@
       </article>
     </div>
   </section>
-  <!-- TITULOS -->
-  <section id="titulos" class="section reveal">
-    <div class="section-head">
-      <h2>Títulos y certificados</h2>
-    </div>
 
-    <div class="titulos-grid" id="titulosGrid"></div>
-    <div class="titulos-pager" id="titulosPager" role="group" aria-label="Paginación de títulos"></div>
-  </section>
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi" class="ab">
+    <div class="ab-wrap">
+      <aside class="ab-me">
+        <img src="resources/avatar2.png" alt="Fotografía de Guillermo Santos Sánchez" loading="lazy">
+        <h2>Soy Guillermo</h2>
+        <p>Programo y enseño a programar. Me gusta entender las cosas lo bastante bien como para poder explicarlas. Fuera de eso: gimnasio, lectura y amigos.</p>
+      </aside>
 
-  <!-- TRAYECTORIA -->
-<section id="registro" class="section reveal">
-    <div class="section-head">
-      <h2>Formación y puestos de trabajo</h2>
-      <div class="timeline-legend">
-        <span class="legend-item"><span class="legend-dot legend-dot-puesto"></span>Puesto de trabajo</span>
-        <span class="legend-item"><span class="legend-dot legend-dot-formacion"></span>Formación</span>
+      <div class="ab-thread">
+        <svg class="ab-knot" aria-hidden="true"><path/></svg>
+        <dl class="ab-talk">
+          <div><dt>Primero, respiro.</dt><dd>Si me atasco, doy un paso atrás y observo antes de tocar nada.</dd></div>
+          <div><dt>Luego cambio la mirada.</dt><dd>Busco otro ángulo. Explicar programación a mis alumnos me obliga a hacerlo a menudo.</dd></div>
+          <div><dt>Después, pruebo.</dt><dd>Aunque sea nuevo para mí, empiezo, fallo y ajusto. Así nació FocusBot.<br><a href="#caso-focusbot" data-open-case class="ab-more">Cómo lo hice →</a></dd></div>
+          <div><dt>Y lo comparto.</dt><dd>Cuando funciona, lo comparto, para que quien tengo al lado no se atasque en lo mismo.</dd></div>
+        </dl>
       </div>
     </div>
-
-    <ol class="timeline">
-      <li class="timeline-entry" data-kind="formacion">
-        <div class="timeline-meta">
-          <span class="chip chip-formacion">Formación</span>
-          <time>2018 - 2023</time>
-        </div>
-        <h3 data-short="UPM" data-org="Universidad Politécnica de Madrid (UPM)" data-result="180 ECTS cursados|Base en redes TCP/IP y C/Java">Ingeniería Telemática y Electrónica</h3>
-        <p>Fundamentos de red, protocolos y electrónica aplicados al diagnóstico de fallos y diseño de sistemas.</p>
-        <div class="timeline-chips">
-          <span class="chip">C</span><span class="chip">Java</span><span class="chip">TCP/IP</span><span class="chip">Electrónica</span>
-        </div>
-      </li>
-
-      <li class="timeline-entry" data-kind="puesto">
-        <div class="timeline-meta">
-          <span class="chip chip-puesto">Puesto</span>
-          <time>2023 - 2025</time>
-        </div>
-        <h3 data-short="Equipo UPM" data-org="FGUPM Campamento Tecnológico UPM" data-result="Equipo de 7 personas|Entregas cortas con Daily Scrum">Jefe de Equipo Técnico</h3>
-        <p>Coordinación de proyectos educativos tecnológicos con ciclos iterativos y seguimiento diario.</p>
-        <div class="timeline-chips">
-          <span class="chip">Scrum</span><span class="chip">Daily Scrum</span><span class="chip">Liderazgo técnico</span>
-        </div>
-      </li>
-
-      <li class="timeline-entry" data-kind="puesto">
-        <div class="timeline-meta">
-          <span class="chip chip-puesto">Puesto</span>
-          <time>2024 - 2025</time>
-        </div>
-        <h3 data-short="Telemetría" data-org="Green Foaling Spain UPM" data-result="0% pérdida de paquetes|Hash en tránsito de datos sensibles">Técnico de Control y Telemetría</h3>
-        <p>Broker MQTT en nodo local (C++), ajuste de frecuencias y resolución de caídas de señal en tiempo real.</p>
-        <div class="timeline-chips">
-          <span class="chip">MQTT</span><span class="chip">C++</span><span class="chip">RS-232 / UART</span><span class="chip">Scrum</span>
-        </div>
-      </li>
-
-      <li class="timeline-entry" data-kind="formacion">
-        <div class="timeline-meta">
-          <span class="chip chip-formacion">Formación</span>
-          <time>2024 - 2026</time>
-        </div>
-        <h3 data-short="DAM" data-org="IES Ítaca" data-result="TFG 10/10: FocusBot IoT|Backend, móvil y MQTT end-to-end">Grado Superior en Desarrollo de Aplicaciones Multiplataforma</h3>
-        <p>Arquitecturas REST, persistencia SQL/NoSQL y apps móviles; proyecto final con ESP32, Flask y MQTT.</p>
-        <div class="timeline-chips">
-          <span class="chip">Spring Boot</span><span class="chip">Kotlin</span><span class="chip">Flutter</span><span class="chip">REST APIs</span>
-          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">MongoDB</span>
-        </div>
-      </li>
-
-      <li class="timeline-entry" data-kind="puesto">
-        <div class="timeline-meta">
-          <span class="chip chip-puesto">Puesto</span>
-          <time>2025</time>
-        </div>
-        <h3 data-short="HelpDesk" data-org="PcComponentes" data-result="Pico de Black Friday cubierto|Trazabilidad en Zendesk y Talk Desk">HelpDesk (Campaña Black Friday)</h3>
-        <p>Gestión y escalado de incidencias de alto volumen manteniendo tiempos de respuesta y registro.</p>
-        <div class="timeline-chips">
-          <span class="chip">Zendesk</span><span class="chip">Talk Desk</span><span class="chip">Soporte</span>
-        </div>
-      </li>
-
-      <li class="timeline-entry" data-kind="puesto">
-        <div class="timeline-meta">
-          <span class="chip chip-puesto">Puesto</span>
-          <time>2026</time>
-        </div>
-        <h3 data-short="Data" data-org="Road To Data" data-result="4 fuentes en Palantir Foundry|KPIs listos para decisión de negocio">Analista de Datos (Prácticas)</h3>
-        <p>Pipelines ETL (GCP, AWS, Java, on-premise), componentes React en Workshop y entornos con Docker Compose.</p>
-        <div class="timeline-chips">
-          <span class="chip">Palantir Foundry</span><span class="chip">Docker Compose</span><span class="chip">React</span><span class="chip">Tableau</span><span class="chip">Power BI</span>
-        </div>
-      </li>
-
-      <li class="timeline-entry" data-kind="puesto">
-        <div class="timeline-meta">
-          <span class="chip chip-puesto">Puesto</span>
-          <time>2026</time>
-        </div>
-        <h3 data-short="Área UPM" data-org="FGUPM Campamento Tecnológico UPM" data-result="-90% gestión manual (6 h/sem)|13 talleres y 4 becarios tutorizados">Jefe de Área de Tecnología y Robótica</h3>
-        <p>2 apps web (Supabase/PostgreSQL) para inventario y registro, más dirección de 5 proyectos ESP32/Arduino.</p>
-        <div class="timeline-chips">
-          <span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">ESP32</span><span class="chip">Arduino</span>
-        </div>
-      </li>
-
-      <li class="timeline-entry" data-kind="formacion">
-        <div class="timeline-meta">
-          <span class="chip chip-formacion">Formación</span>
-          <time>2026 - Actualidad</time>
-        </div>
-        <h3 data-short="Pentesting" data-org="Tokio School / Nebrija" data-result="200 h (módulo 3/6)|Preparación eJPT y marcos normativos">Ciberseguridad Ofensiva: Auditoría y Pentesting</h3>
-        <p>Enumeración, explotación base y documentación de impacto alineada con ENS, NIS2 y RGPD.</p>
-        <div class="timeline-chips">
-          <span class="chip">Kali Linux</span><span class="chip">Pentesting</span><span class="chip">ENS</span><span class="chip">NIS2</span><span class="chip">RGPD</span>
-        </div>
-      </li>
-
-      <li class="timeline-entry" data-kind="puesto">
-        <div class="timeline-meta">
-          <span class="chip chip-puesto">Puesto</span>
-          <time>2026 - Actualidad</time>
-        </div>
-        <h3 data-short="Logiscool" data-org="Logiscool" data-result="9 alumnos activos|2 demos de IA segura presentadas">Profesor de programación e IA</h3>
-        <p>Docencia en bloques, Python y ciudadanía digital; demos de estudio con IA y mínimo privilegio.</p>
-        <div class="timeline-chips">
-          <span class="chip">Supabase</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">API Rest</span><span class="chip">JavaScript</span>
-        </div>
-      </li>
-
-      <li class="timeline-entry" data-kind="puesto">
-        <div class="timeline-meta">
-          <span class="chip chip-puesto">Puesto</span>
-          <time>2026 - Actualidad</time>
-        </div>
-        <h3 data-short="RIA" data-org="RIA" data-result="24 alumnos (11 NEE)|App propia de apoyo motivacional">Profesor extraescolar de Robótica y Ofimática</h3>
-        <p>Dinámicas inclusivas de robótica y ofimática respaldadas por una aplicación propia para alumnado con NEE.</p>
-        <div class="timeline-chips">
-          <span class="chip">Robótica</span><span class="chip">Ofimática</span><span class="chip">NEE</span>
-        </div>
-      </li>
-    </ol>
   </section>
 
   <!-- CONTACTO -->
