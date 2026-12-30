@@ -1,8 +1,9 @@
 [
-  { "file": "Your First AIP Workflow.pdf", "thumb": "Your First AIP Workflow.png" },
-  { "file": "Building Your First Application.pdf", "thumb": "Building Your First Application.png" },
-  { "file": "Building Your First Pipeline.pdf", "thumb": "Building Your First Pipeline.png" },
-  { "file": "Creating Your First Data Connection.pdf", "thumb": "Creating Your First Data Connection.png" },
-  { "file": "Mining Your First Business Process.pdf", "thumb": "Mining Your First Business Process.png" },
-  { "file": "Your First Ontology Function.pdf", "thumb": "Your First Ontology Function.png" }
+  { "file": "Your First AIP Workflow.pdf", "thumb": "Your First AIP Workflow.png", "date": "2026-03"},
+  { "file": "Building Your First Application.pdf", "thumb": "Building Your First Application.png", "date": "2026-03" },
+  { "file": "Building Your First Pipeline.pdf", "thumb": "Building Your First Pipeline.png", "date": "2026-03" },
+  { "file": "Creating Your First Data Connection.pdf", "thumb": "Creating Your First Data Connection.png" , "date": "2026-03"},
+  { "file": "Mining Your First Business Process.pdf", "thumb": "Mining Your First Business Process.png", "date": "2026-03" },
+  { "file": "Your First Ontology Function.pdf", "thumb": "Your First Ontology Function.png", "date": "2026-03" },
+  { "file": "Aplicaciones de IA Generativa.pdf", "thumb": "Aplicaciones de IA Generativa.png", "date": "2026-10" }
 ]

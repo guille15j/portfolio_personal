@@ -3,6 +3,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@media (prefers-reduced-motion: no-preference) {
+  body { animation: page-in 0.35s ease; }
+  body.page-out { opacity: 0; transition: opacity 0.2s ease; }
+}
+@keyframes page-in { from { opacity: 0; } }
+
 /* ============================================================
    BASE
    ============================================================ */
@@ -431,6 +437,39 @@
     .ab-talk > div:nth-child(3) { grid-column: 3; }
     .ab-talk > div:nth-child(4) { grid-column: 4; grid-row: 3; align-self: start; }
   }
+  /* -------- proyectos destacados -------- */
+  .feats { @apply flex flex-col gap-14; }
+  .feat { @apply flex flex-col items-start gap-3; }
+  .feat h3 { @apply flex flex-wrap items-baseline gap-x-3 font-display font-semibold text-white text-2xl leading-tight; }
+  .feat h3 span { @apply font-body font-normal text-base text-text-muted; }
+  .feat p { @apply text-text-muted max-w-[65ch]; }
+  .feat .feat-goal { @apply text-lg text-text-main; }
+  .feat-tech { @apply flex flex-wrap gap-2; }
+  .feat .case-link { @apply ml-0 pl-0; }
+  .feat-more { @apply mt-12; }
+
+  .shift { @apply self-stretch grid grid-cols-1 gap-3 my-2; }
+  .shift > div { @apply rounded-sm border p-5; }
+  .shift b { @apply block font-display text-lg mb-2; }
+  .shift .shift-before { @apply border-dashed border-line-strong; }
+  .shift-before b { @apply text-text-subtle; }
+  .shift .shift-how { @apply bg-bg-card border-line-strong; }
+  .shift-how b { @apply text-white; }
+  .shift-how p { @apply text-text-main; }
+  .shift .shift-after { @apply bg-accent border-accent; }
+  .shift .shift-after b, .shift .shift-after p { @apply text-bg-dark; }
+  .shift .shift-after p { @apply font-semibold; }
+  @media (min-width: 900px) { .shift { grid-template-columns: 1fr 1.6fr 1fr; } }
+
+  /* -------- volver flotante -------- */
+  .back-float {
+    @apply fixed right-8 z-[150] h-[46px] inline-flex items-center gap-2 px-4 rounded-sm border border-accent bg-bg-dark text-accent font-mono text-[0.8rem] transition-all duration-base ease-in;
+    bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.btn-top.show) .back-float { right: calc(2rem + 46px + 0.5rem); }
+  body:has(.back-float) .btn-top { bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
+  .back-float:hover { @apply bg-accent text-bg-dark; }
+
   /* -------- stack en capas -------- */
   /* sin JS: lista simple */
   .stack-list { @apply flex flex-col gap-8; }

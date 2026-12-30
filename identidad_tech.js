@@ -103,6 +103,28 @@
     revealEls.forEach((el) => el.classList.add("in"));
   }
 
+  /* ============ REGRESO DESDE PROYECTOS ============ */
+  if (!document.getElementById("backLink")) {
+    window.addEventListener("pagehide", () => sessionStorage.setItem("indexY", window.scrollY));
+
+    window.addEventListener("pageshow", (e) => {
+      const entrada = performance.getEntriesByType("navigation")[0];
+      if (!e.persisted && entrada?.type !== "back_forward" && !sessionStorage.getItem("volver")) return;
+      sessionStorage.removeItem("volver");
+
+      const destino = sessionStorage.getItem("destino");
+      sessionStorage.removeItem("destino");
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+      window.scrollTo({ top: Number(sessionStorage.getItem("indexY")) || 0, behavior: "instant" });
+
+      if (destino) {
+        setTimeout(() => {
+          document.getElementById(destino)?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }, 350);
+      }
+    });
+  }
+
   /* ============ NAVEGACIÓN ACTIVA ============ */
   const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
   if ("IntersectionObserver" in window && navLinks.length) {
@@ -262,7 +284,7 @@
     let visible = false;
     let started = false;
 
-        const slot = (name) => root.querySelector(`[data-slot="${name}"]`);
+    const slot = (name) => root.querySelector(`[data-slot="${name}"]`);
     const fade = (tag, text, i = 0) => `<${tag} class="exp-fade" style="--i:${i}">${esc(text)}</${tag}>`;
 
     function render(i) {
@@ -841,7 +863,7 @@
 
   /* arriba del todo no hay sección activa */
   function clearAtTop() {
-    if (window.scrollY < 100) menu.querySelectorAll("[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
+    if (!document.getElementById("backLink") && window.scrollY < 100) menu.querySelectorAll("[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
   }
 
   new MutationObserver(movePill).observe(menu, { subtree: true, attributeFilter: ["aria-current"] });
@@ -998,7 +1020,10 @@
         const syncPager = buildPager(getContainer(pagerId), pages, show);
         show(1);
       })
-      .catch(() => renderPlaceholder(grid));
+      .catch((err) => {
+        console.error("Títulos:", err);
+        renderPlaceholder(grid);
+      });
   }
 
   document.addEventListener("DOMContentLoaded", function () {

@@ -121,415 +121,54 @@
   <!-- PROYECTOS / CASOS DE ESTUDIO -->
   <section id="casos" class="section reveal section-alt">
     <div class="section-head">
-      <h2>De la necesidad al resultado: mi proceso</h2>
-      <p class="section-intro">
-        Cada proyecto sigue el mismo método: identificar la necesidad, tomar decisiones claras y construir una solución que funciona.
-      </p>
+      <h2>Convierto problemas en herramientas que se usan</h2>
+      <p class="section-intro">Qué pasaba, qué construí y qué cambió después.</p>
     </div>
 
-    <div class="case-group-head case-group-head-first">
-      <span class="eyebrow-mini">Proyectos Destacados</span>
-      <p class="case-group-note">Donde la complejidad y el resultado fueron reales.</p>
+    <div class="feats">
+      <article class="feat" id="caso-focusbot">
+        <h3>FocusBot <span>Trabajo de Fin de Grado</span></h3>
+        <p class="feat-goal">Para concentrarse sin depender del móvil</p>
+        <div class="shift">
+          <div class="shift-before"><b>Antes</b><p>Gestionar el tiempo desde el teléfono te expone a las notificaciones que quieres evitar.</p></div>
+          <div class="shift-how"><b>Lo que hice</b><p>Un robot físico que marca el foco y el descanso, con su backend y una app para configurarlo. Tenía 3 meses y casi todo era nuevo para mí.</p></div>
+          <div class="shift-after"><b>Ahora</b><p>El sistema funciona de principio a fin y obtuvo un 10/10.</p></div>
+        </div>
+        <div class="feat-tech"><span class="chip">ESP32</span><span class="chip">MQTT</span><span class="chip">Flask</span><span class="chip">PostgreSQL</span><span class="chip">React Native</span></div>
+        <a class="case-link" href="proyectos.html#focusbot">Cómo lo construí →</a>
+        <a class="case-link" href="https://github.com/guille15j/focusbot_backend" target="_blank" rel="noopener noreferrer">Ver backend →</a>
+      </article>
+
+      <article class="feat">
+        <h3>Gestión de Grupos <span>En uso real</span></h3>
+        <p class="feat-goal">Para que el equipo del campamento no clasifique a mano</p>
+        <div class="shift">
+          <div class="shift-before"><b>Antes</b><p>Cada semana se repartía a los campistas por edad y grupo en hojas de cálculo enormes.</p></div>
+          <div class="shift-how"><b>Lo que hice</b><p>Una web que decide el grupo automáticamente, pensada para personal no técnico, con cobertura inestable y sin presupuesto para servidores.</p></div>
+          <div class="shift-after"><b>Ahora</b><p>El equipo la usa y ahorra unas 5 horas semanales.</p></div>
+        </div>
+        <div class="feat-tech"><span class="chip">JavaScript</span><span class="chip">PostgreSQL</span><span class="chip">Vercel</span></div>
+        <a class="case-link" href="https://github.com/guille15j/gestion_grupos" target="_blank" rel="noopener noreferrer">Ver repositorio →</a>
+      </article>
+
+      <article class="feat">
+        <h3>Incidesk <span>Proyecto de clase</span></h3>
+        <p class="feat-goal">Para que ninguna incidencia se pierda</p>
+        <div class="shift">
+          <div class="shift-before"><b>Antes</b><p>Un equipo de soporte registraba las incidencias a mano, sin trazabilidad.</p></div>
+          <div class="shift-how"><b>Lo que hice</b><p>Un panel y una API REST por capas. Los permisos de empleados y clientes se validan en el servidor.</p></div>
+          <div class="shift-after"><b>Ahora</b><p>Cada ticket tiene un ciclo completo y cada rol hace solo lo que le corresponde.</p></div>
+        </div>
+        <div class="feat-tech"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">JPA</span><span class="chip">MySQL</span></div>
+      </article>
     </div>
 
-    <div class="cases-list">
-
-      <article class="case" id="caso-focusbot" data-open="false">
-        <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-01">
-          <div class="case-summary-main">
-            <div>
-              <span class="case-badge case-badge-top">Focus.Bot - TFG · Nota 10/10</span>
-              <h3>FocusBot: un robot para mantener rutinas de foco y descanso</h3>
-              <p class="case-result-line">Resultado: sistema completo, desde el hardware hasta el backend, evaluado con la nota máxima.</p>
-            </div>
-          </div>
-
-          <div class="case-summary-side">
-            <div class="case-chips">
-              <span class="chip">C++</span><span class="chip">ESP32</span><span class="chip">React Native</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">MQTT</span><span class="chip">OAuth</span><span class="chip">NGINX</span><span class="chip">Docker</span><span class="chip">Vercel</span>
-            </div>
-            <span class="case-toggle" aria-hidden="true">＋</span>
-          </div>
-        </div>
-
-        <div class="case-body" id="case-body-01">
-          <img class="case-image" src="resources/img/focusbot/focubot_banner.png" alt="Carcasa FocusBot" loading="lazy">
-
-          <div class="case-flow">
-            <div class="flow-step">
-              <span class="flow-label">El problema</span>
-              <p>La digitalización del entorno laboral y académico ha multiplicado las distracciones y notificaciones. Gestionar el tiempo desde el propio teléfono reduce la concentración sostenida.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Lo que lo complicaba</span>
-              <p>La solución debía sacar la gestión del tiempo fuera del teléfono mediante un sistema IoT completo sincronizado en tiempo real. Tenía 3 meses y casi todo era nuevo para mí: Python/Flask, React Native con Expo, la placa y sus componentes.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Qué hice</span>
-              <p>
-                Ecosistema de tres capas:<br>
-                • <b>Dispositivo físico</b>: robot con pantalla, táctil y audio.<br>
-                • <b>Backend</b>: Flask + PostgreSQL sobre MQTT.<br>
-                • <b>App móvil</b>: React Native para configuración.
-              </p>
-            </div>            
-            <div class="flow-step flow-step-result">
-              <span class="flow-label">Resultado</span>
-              <p>Sistema IoT funcional end-to-end con monitorización Pomodoro completa. Evaluado con <b>10/10</b>.</p>
-            </div>
-          </div>
-          
-          <a class="case-link" href="https://github.com/guille15j/FocusBot_App" target="_blank" rel="noopener noreferrer"     >Ver repositorio FocusApp →</a>
-          <a class="case-link" href="https://github.com/guille15j/focusbot_backend" target="_blank" rel="noopener noreferrer" >Ver repositorio Backend  →</a>
-          <a class="case-link" href="https://github.com/guille15j/FocusBot_finware" target="_blank" rel="noopener noreferrer" >Ver repositorio Hardware →</a>
-        </div>
-      </article>
-
-      <article class="case" data-open="false">
-        <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-02">
-          <div class="case-summary-main">
-            <div>
-              <span class="case-badge case-badge-top">Incidesk - Proyecto de clase · Nota 10/10</span>
-              <h3>Gestión de Incidencias: sistema de tickets para soporte técnico</h3>
-              <p class="case-result-line">Resultado: el ciclo completo de un ticket con una API REST propia sólida.</p>
-            </div>
-          </div>
-          <div class="case-summary-side">
-            <div class="case-chips">
-              <span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">MySQL</span><span class="chip">JPA</span><span class="chip">REST API</span>
-            </div>
-            <span class="case-toggle" aria-hidden="true">＋</span>
-          </div>
-        </div>
-
-        <div class="case-body" id="case-body-02">
-          <img class="case-image" src="resources/img/projects/incidesk.png" alt="Gestor Incidencias Incidesk" loading="lazy">
-          <div class="case-flow">
-            <div class="flow-step">
-              <span class="flow-label">El problema</span>
-              <p>Un equipo de soporte sin sistema propio que registraba incidencias manualmente sin trazabilidad.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Lo que lo complicaba</span>
-              <p>Múltiples roles (empleados, clientes) con permisos estrictos validados obligatoriamente en backend.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Qué hice</span>
-              <p>Dashboard en frontend respaldado por API REST en Spring Boot (Controller, Service, DAO, DTO) sobre MySQL con JPA/Hibernate.</p>
-            </div>
-            <div class="flow-step flow-step-result">
-              <span class="flow-label">Resultado</span>
-              <p>Calificación 10/10. Lógica de negocio blindada en servidor y API totalmente desacoplada.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="case-group-head">
-      <span class="eyebrow-mini">Proyectos en producción</span>
-      <p class="case-group-note">Los que buscan funcionar, no una calificación.</p>
-    </div>
-
-    <div class="cases-list">
-
-      <article class="case" data-open="false">
-        <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-03">
-          <div class="case-summary-main">
-            <div>
-              <span class="case-badge case-badge-prod">En producción · Uso real</span>
-              <h3>Gestión de Grupos: clasificación y equipos de campamento</h3>
-              <p class="case-result-line">Resultado: una tarde entera de trabajo manual eliminada cada semana.</p>
-            </div>
-          </div>
-          <div class="case-summary-side">
-            <div class="case-chips">
-              <span class="chip">JavaScript</span><span class="chip">PostgreSQL</span><span class="chip">Vercel</span>
-            </div>
-            <span class="case-toggle" aria-hidden="true">＋</span>
-          </div>
-        </div>
-
-        <div class="case-body" id="case-body-03">
-          <div class="case-flow">
-            <div class="flow-step">
-              <span class="flow-label">El problema</span>
-              <p>Clasificación semanal manual de campistas por edad y grupo en hojas de cálculo extensas.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Lo que lo complicaba</span>
-              <p>Uso en campo por personal no técnico, con conexión móvil inestable y sin presupuesto en servidores.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Qué hice</span>
-              <p>Aplicación web con árbol de decisión automatizado conectada a PostgreSQL en Vercel.</p>
-            </div>
-            <div class="flow-step flow-step-result">
-              <span class="flow-label">Resultado</span>
-              <p>Ahorro de ~5 horas semanales. En producción activa con el equipo del campamento.</p>
-            </div>
-          </div>
-        </div>
-          <a class="case-link" href="https://github.com/guille15j/gestion_grupos" target="_blank" rel="noopener noreferrer"     >Ver repositorio GitHub →</a>
-      </article>
-
-      <article class="case" data-open="false">
-        <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-04">
-          <div class="case-summary-main">
-            <div>
-              <span class="case-badge case-badge-prod">En producción · Uso real</span>
-              <h3>Gestión de Inventario: control de material sobre Google Sheets</h3>
-              <p class="case-result-line">Resultado: inventario consultado y actualizado en segundos desde el móvil.</p>
-            </div>
-          </div>
-          <div class="case-summary-side">
-            <div class="case-chips">
-              <span class="chip">JavaScript</span><span class="chip">Google Apps Script</span><span class="chip">Mobile-first</span>
-            </div>
-            <span class="case-toggle" aria-hidden="true">＋</span>
-          </div>
-        </div>
-
-        <div class="case-body" id="case-body-04">
-          <div class="case-flow">
-            <div class="flow-step">
-              <span class="flow-label">El problema</span>
-              <p>Dificultad para conocer la disponibilidad o avería de materiales en tiempo real.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Lo que lo complicaba</span>
-              <p>Debía funcionar sobre la hoja de cálculo existente sin requerir instalaciones externas.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Qué hice</span>
-              <p>Interfaz Web Single-File táctil enlazada directamente mediante Apps Script a Google Sheets.</p>
-            </div>
-            <div class="flow-step flow-step-result">
-              <span class="flow-label">Resultado</span>
-              <p>Control inmediato de estados desde dispositivos móviles en el terreno.</p>
-            </div>
-          </div>
-          <a class="case-link" href="https://github.com/guille15j/conn" target="_blank" rel="noopener noreferrer"     >Ver repositorio GitHub →</a>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="case-group-head">
-      <span class="eyebrow-mini">Proyectos académicos y de ingeniería</span>
-      <p class="case-group-note">Los cimientos de hardware y bajo nivel.</p>
-    </div>
-
-    <div class="cases-list">
-
-      <article class="case" data-open="false">
-        <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-05">
-          <div class="case-summary-main">
-            <div>
-              <span class="case-badge ">En producción · Competición</span>
-              <h3>Comunicación serial para embarcación de competición</h3>
-              <p class="case-result-line">Resultado: señal estable toda la competición, cero pérdidas de paquetes.</p>
-            </div>
-          </div>
-          <div class="case-summary-side">
-            <div class="case-chips">
-              <span class="chip">C</span><span class="chip">Docker</span><span class="chip">RS-232</span><span class="chip">ESP32</span>
-            </div>
-            <span class="case-toggle" aria-hidden="true">＋</span>
-          </div>
-        </div>
-
-        <div class="case-body" id="case-body-05">
-          
-          <img class="case-image" src="resources/img/projects/GFS_2.jpeg" alt="Gestor Incidencias Incidesk" loading="lazy">
-          <div class="case-flow">
-            <div class="flow-step">
-              <span class="flow-label">El problema</span>
-              <p>Necesidad de enviar telemetría confiable entre la embarcación y la estación base durante la regata.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Lo que lo complicaba</span>
-              <p>Recursos limitados en microcontrolador y alto ruido electromagnético en el canal RS-232.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Qué hice</span>
-              <p>Protocolo serial en C con manejo robusto de errores y reconexión automática en contenedores Docker.</p>
-            </div>
-            <div class="flow-step flow-step-result">
-              <span class="flow-label">Resultado</span>
-              <p>Transmisión ininterrumpida sin pérdida de señal durante toda la prueba.</p>
-            </div>
-          </div>
-          
-        </div>
-      </article>
-
-      <article class="case" data-open="false">
-        <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-06">
-          <div class="case-summary-main">
-            <div>
-              <span class="case-badge ">Proyecto académico</span>
-              <h3>Control de acceso por RFID</h3>
-              <p class="case-result-line">Resultado: registro digitalizado instantáneo.</p>
-            </div>
-          </div>
-          <div class="case-summary-side">
-            <div class="case-chips">
-              <span class="chip">C</span><span class="chip">C++</span><span class="chip">HTML</span><span class="chip">Arduino</span>
-            </div>
-            <span class="case-toggle" aria-hidden="true">＋</span>
-          </div>
-        </div>
-
-        <div class="case-body" id="case-body-06">
-          <img class="case-image" src="resources/img/projects/rfidApp.png" alt="Imagen del proyecto de control de acceso por RFID" loading="lazy">
-          <div class="case-flow">
-            <div class="flow-step">
-              <span class="flow-label">El problema</span>
-              <p>Falta de trazabilidad en los accesos físicos por parte del personal.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Lo que lo complicaba</span>
-              <p>Hardware embebido de bajo coste y necesidad de una interfaz web directa.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Qué hice</span>
-              <p>Firmware C/C++ en Arduino acoplado a un servidor web ligero para despliegue de registros.</p>
-            </div>
-            <div class="flow-step flow-step-result">
-              <span class="flow-label">Resultado</span>
-              <p>Digitalización total de las lecturas y eliminación de planillas de papel.</p>
-            </div>
-          </div>
-          
-        </div>
-      </article>
-
-      <article class="case" data-open="false">
-        <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-07">
-          <div class="case-summary-main">
-            <div>
-              <span class="case-badge ">Proyecto académico</span>
-              <h3>Gestor de paquetería multi-campus</h3>
-              <p class="case-result-line">Resultado: modelo de datos unificado y escalable.</p>
-            </div>
-          </div>
-          <div class="case-summary-side">
-            <div class="case-chips">
-              <span class="chip">Java</span><span class="chip">MySQL</span><span class="chip">Maven</span>
-            </div>
-            <span class="case-toggle" aria-hidden="true">＋</span>
-          </div>
-        </div>
-
-        <div class="case-body" id="case-body-07">
-          <img class="case-image" src="resources/img/projects/lockerApp1.png" alt="Imagen del gestor de paquetería multi-campus" loading="lazy">
-          <div class="case-flow">
-            <div class="flow-step">
-              <span class="flow-label">El problema</span>
-              <p>Lockers de paquetería distribuidos en sedes desconectadas entre sí.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Lo que lo complicaba</span>
-              <p>Sincronización de estados entre múltiples sedes físicas.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Qué hice</span>
-              <p>Sistema modular en Java y MySQL orquestado mediante Maven para facilitar nuevas integraciones.</p>
-            </div>
-            <div class="flow-step flow-step-result">
-              <span class="flow-label">Resultado</span>
-              <p>Gestión distribuida eficiente bajo un único esquema de base de datos.</p>
-            </div>
-          </div>
-          
-        </div>
-      </article>
-
-      <article class="case" data-open="false">
-        <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-08">
-          <div class="case-summary-main">
-            <div>
-              <span class="case-badge ">Diseño Web</span>
-              <h3>Catálogo de Servicios IT</h3>
-              <p class="case-result-line">Resultado: plataforma accesible y ágil desde el primer despliegue.</p>
-            </div>
-          </div>
-          <div class="case-summary-side">
-            <div class="case-chips">
-              <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
-            </div>
-            <span class="case-toggle" aria-hidden="true">＋</span>
-          </div>
-        </div>
-
-        <div class="case-body" id="case-body-08">
-          <img class="case-image" src="resources/img/projects/serviciosIT.png" alt="Banner del Catálogo de Servicios IT" loading="lazy">
-          <div class="case-flow">
-            <div class="flow-step">
-              <span class="flow-label">El problema</span>
-              <p>Ausencia de un portal claro para consultar los servicios de tecnologías de información.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Lo que lo complicaba</span>
-              <p>Desarrollo acelerado que exigía máxima adaptabilidad responsive.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Qué hice</span>
-              <p>Maquetación pulcra con Vanilla JS/CSS priorizando velocidad de carga y simplicidad visual.</p>
-            </div>
-            <div class="flow-step flow-step-result">
-              <span class="flow-label">Resultado</span>
-              <p>Despliegue operativo inmediato sin reescrituras de interfaz.</p>
-            </div>
-          </div>
-          
-        </div>
-      </article>
-
-      <article class="case" data-open="false">
-        <div class="case-summary" role="button" tabindex="0" aria-expanded="false" aria-controls="case-body-09">
-          <div class="case-summary-main">
-            <div>
-              <span class="case-badge ">Ejercicio de práctica · Nota 9/10</span>
-              <h3>TPV: punto de venta simulado</h3>
-              <p class="case-result-line">Resultado: arquitectura multiplataforma limpia sobre Flutter.</p>
-            </div>
-          </div>
-          <div class="case-summary-side">
-            <div class="case-chips">
-              <span class="chip">Flutter</span><span class="chip">Dart</span>
-            </div>
-            <span class="case-toggle" aria-hidden="true">＋</span>
-          </div>
-        </div>
-
-        <div class="case-body" id="case-body-09">
-          <img class="case-image" src="resources/img/projects/tpv.png" alt="Imagen del proyecto TPV" loading="lazy">
-          <div class="case-flow">
-            <div class="flow-step">
-              <span class="flow-label">El problema</span>
-              <p>Simular la operativa completa de un TPV (Tienda, Administración, Carrito) en plataformas móviles y de escritorio.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Lo que lo complicaba</span>
-              <p>Desarrollo estrictamente frontend estructurado sin backend persistente.</p>
-            </div>
-            <div class="flow-step">
-              <span class="flow-label">Qué hice</span>
-              <p>Aplicación modular en Flutter/Dart estructurada por componentes reutilizables.</p>
-            </div>
-            <div class="flow-step flow-step-result">
-              <span class="flow-label">Resultado</span>
-              <p>Calificación 9/10. Base técnica sólida para desarrollo con Flutter.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
+    <div>
+      <a class="btn btn-ghost feat-more" href="proyectos.html">Más proyectos</a>
     </div>
   </section>
+
+
 
   <!-- TRAYECTORIA -->
   <section id="registro" class="section reveal">

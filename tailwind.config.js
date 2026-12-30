@@ -2,7 +2,7 @@ const plugin = require("tailwindcss/plugin");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./index.html", "./identidad_tech.js"],
+  content: ["./index.html", "./proyectos.html","./identidad_tech.js","./proyectos.js","./public/fragments/*.html"],
   darkMode: "class",
   theme: {
     extend: {

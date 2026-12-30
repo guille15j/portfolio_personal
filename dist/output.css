@@ -1969,6 +1969,188 @@ nav.has-active::before{
   }
 }
 
+/* -------- proyectos destacados -------- */
+
+.feats{
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.feat{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.feat h3{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  -moz-column-gap: 0.75rem;
+       column-gap: 0.75rem;
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.feat h3 span{
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  --tw-text-opacity: 1;
+  color: rgb(161 161 166 / var(--tw-text-opacity, 1));
+}
+
+.feat p{
+  max-width: 65ch;
+  --tw-text-opacity: 1;
+  color: rgb(161 161 166 / var(--tw-text-opacity, 1));
+}
+
+.feat .feat-goal{
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  --tw-text-opacity: 1;
+  color: rgb(245 245 247 / var(--tw-text-opacity, 1));
+}
+
+.feat-tech{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feat .case-link{
+  margin-left: 0px;
+  padding-left: 0px;
+}
+
+.feat-more{
+  margin-top: 3rem;
+}
+
+.shift{
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-self: stretch;
+}
+
+.shift > div{
+  border-radius: 12px;
+  border-width: 1px;
+  padding: 1.25rem;
+}
+
+.shift b{
+  margin-bottom: 0.5rem;
+  display: block;
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.shift .shift-before{
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.shift-before b{
+  --tw-text-opacity: 1;
+  color: rgb(134 134 139 / var(--tw-text-opacity, 1));
+}
+
+.shift .shift-how{
+  border-color: rgba(255, 255, 255, 0.24);
+  --tw-bg-opacity: 1;
+  background-color: rgb(28 28 30 / var(--tw-bg-opacity, 1));
+}
+
+.shift-how b{
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.shift-how p{
+  --tw-text-opacity: 1;
+  color: rgb(245 245 247 / var(--tw-text-opacity, 1));
+}
+
+.shift .shift-after{
+  --tw-border-opacity: 1;
+  border-color: rgb(41 151 255 / var(--tw-border-opacity, 1));
+  --tw-bg-opacity: 1;
+  background-color: rgb(41 151 255 / var(--tw-bg-opacity, 1));
+}
+
+.shift .shift-after b, .shift .shift-after p{
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+
+.shift .shift-after p{
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .shift {
+    grid-template-columns: 1fr 1.6fr 1fr;
+  }
+}
+
+/* -------- volver flotante -------- */
+
+.back-float{
+  position: fixed;
+  right: 2rem;
+  z-index: 150;
+  display: inline-flex;
+  height: 46px;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  border-width: 1px;
+  --tw-border-opacity: 1;
+  border-color: rgb(41 151 255 / var(--tw-border-opacity, 1));
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+  padding-left: 1rem;
+  padding-right: 1rem;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  --tw-text-opacity: 1;
+  color: rgb(41 151 255 / var(--tw-text-opacity, 1));
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 320ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+
+body:has(.btn-top.show) .back-float {
+  right: calc(2rem + 46px + 0.5rem);
+}
+
+body:has(.back-float) .btn-top {
+  bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+
+.back-float:hover{
+  --tw-bg-opacity: 1;
+  background-color: rgb(41 151 255 / var(--tw-bg-opacity, 1));
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+
 /* -------- stack en capas -------- */
 
 /* sin JS: lista simple */
@@ -3852,6 +4034,23 @@ time.exp-fade {
 
 .ease-in-out{
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    animation: page-in 0.35s ease;
+  }
+
+  body.page-out {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* ============================================================
