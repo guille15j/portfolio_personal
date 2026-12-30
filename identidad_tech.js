@@ -689,7 +689,7 @@
       if (caso && caso.dataset.open !== "true") caso.querySelector(".case-summary").click();
     });
   });
-  
+
   /* ============ BOTÓN VOLVER ARRIBA ============ */
   const btnTop = document.getElementById("btnTop");
   if (btnTop) {
@@ -807,6 +807,32 @@
       });
     });
   }
+})();
+
+/* ============ BARRA: PÍLDORA ACTIVA ============ */
+(function initBarra() {
+  const menu = document.getElementById("mainNav");
+  if (!menu) return;
+
+  function movePill() {
+    const link = menu.querySelector('.nav-link[aria-current="true"]');
+    menu.classList.toggle("has-active", Boolean(link));
+    if (!link) return;
+    menu.style.setProperty("--x", link.offsetLeft + "px");
+    menu.style.setProperty("--w", link.offsetWidth + "px");
+  }
+
+  /* arriba del todo no hay sección activa */
+  function clearAtTop() {
+    if (window.scrollY < 100) menu.querySelectorAll("[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
+  }
+
+  new MutationObserver(movePill).observe(menu, { subtree: true, attributeFilter: ["aria-current"] });
+  window.addEventListener("scroll", clearAtTop, { passive: true });
+  window.addEventListener("resize", movePill);
+  if (document.fonts) document.fonts.ready.then(movePill);
+  clearAtTop();
+  movePill();
 })();
 
 (function () {
