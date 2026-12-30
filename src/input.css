@@ -752,7 +752,7 @@
   .exp-tab:hover { @apply text-white border-accent; }
   .exp-tab.is-active { @apply text-white border-accent bg-bg-card; }
   .exp-tab-label { @apply inline-block align-middle truncate; max-width: calc(100% - 1.1rem); }
-  .exp-tab-fill { @apply absolute left-0 bottom-0 w-full h-0.5 bg-accent origin-left; transform: scaleX(0); }
+
 
   .exp-stage { @apply relative grid items-center; grid-template-columns: minmax(0, 30%) 200px minmax(0, 1fr); column-gap: 4rem; min-height: 26rem; }
   .exp-lines { @apply absolute inset-0 w-full h-full pointer-events-none overflow-visible; }
@@ -762,20 +762,14 @@
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: 1;
-    animation: exp-draw 0.6s theme("transitionTimingFunction.system") backwards;
-    animation-delay: calc(0.3s + var(--i) * 0.08s);
+
   }
   .exp-left { @apply relative flex flex-col gap-3; }
   .exp-right { @apply relative flex flex-col gap-3 self-stretch justify-center; }
-  .exp-card {
-    @apply rounded-sm border border-line-strong bg-bg-card px-5 py-4;
-    animation: exp-in 0.5s theme("transitionTimingFunction.system") backwards;
-  }
-  .exp-left .exp-card:nth-child(1) { animation-delay: 0.05s; }
-  .exp-left .exp-card:nth-child(2) { animation-delay: 0.12s; }
-  .exp-left .exp-card:nth-child(3) { animation-delay: 0.19s; }
-  .exp-left .exp-card:nth-child(4) { animation-delay: 0.26s; }
+  .exp-card { @apply overflow-hidden rounded-sm border border-line-strong bg-bg-card px-5 py-4; }
+  .exp-fade { animation: exp-in 0.5s theme("transitionTimingFunction.system") backwards; animation-delay: calc(var(--i) * 60ms); }
+  time.exp-fade { display: inline-block; }
+  @media (prefers-reduced-motion: reduce) { .exp-fade { animation: none; } }
   .exp-name h3 { @apply font-display font-semibold text-white text-[1.2rem] leading-snug; font-stretch: 100%; }
   .exp-org p { @apply text-text-muted; }
   .exp-dates time { @apply font-mono text-[0.8rem] text-accent; }

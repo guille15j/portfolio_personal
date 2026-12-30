@@ -219,16 +219,24 @@
     root.className = "exp";
     root.innerHTML = `
       <div class="exp-tabs" role="tablist" aria-label="Formación y puestos de trabajo">
-        ${items.map((it, i) => `<button type="button" role="tab" class="exp-tab" id="exp-tab-${i}" aria-controls="exp-panel" data-kind="${it.kind}" title="${esc(it.name)}"><span class="exp-tab-label">${esc(it.short)}</span><span class="exp-tab-fill"></span></button>`).join("")}
+        ${items.map((it, i) => `<button type="button" role="tab" class="exp-tab" id="exp-tab-${i}" aria-controls="exp-panel" data-kind="${it.kind}" title="${esc(it.name)}"><span class="exp-tab-label">${esc(it.short)}</span></button>`).join("")}
       </div>
       <div class="exp-stage" id="exp-panel" role="tabpanel">
         <svg class="exp-lines" aria-hidden="true"></svg>
-        <div class="exp-left"></div>
+        <div class="exp-left">
+          <div class="exp-card exp-name" data-slot="name"></div>
+          <div class="exp-card exp-org" data-slot="org"></div>
+          <div class="exp-card exp-dates" data-slot="dates"></div>
+          <div class="exp-card exp-desc" data-slot="desc"></div>
+        </div>
         <div class="exp-hub" aria-hidden="true">
           <svg viewBox="0 0 160 160"><circle class="exp-ring-track" cx="80" cy="80" r="${RING_R}"/><circle class="exp-ring" cx="80" cy="80" r="${RING_R}" transform="rotate(-90 80 80)"/></svg>
           <img class="exp-photo" alt="" src="${items[0].img}">
         </div>
-        <div class="exp-right"></div>
+        <div class="exp-right">
+          <div class="exp-card exp-result"><p class="exp-label">Resultado</p><div data-slot="result"></div></div>
+          <div class="exp-card exp-stack"><p class="exp-label">Tecnologías</p><div class="exp-chips" data-slot="stack"></div></div>
+        </div>
       </div>
       <button type="button" class="exp-toggle" aria-pressed="false">Pausar rotación</button>`;
     timeline.after(root);
@@ -244,39 +252,49 @@
     const ring = root.querySelector(".exp-ring");
     const toggle = root.querySelector(".exp-toggle");
     ring.style.strokeDasharray = RING_C;
+    ring.style.strokeDashoffset = RING_C;
 
     let current = 0;
     let ringAnim = null;
-    let fillAnim = null;
+    let raf = 0;
     let userPaused = prefersReducedMotion;
     let hovering = false;
     let visible = false;
     let started = false;
 
-    const card = (cls, label, body) =>
-      `<div class="exp-card ${cls}">${label ? `<p class="exp-label">${label}</p>` : ""}${body}</div>`;
+        const slot = (name) => root.querySelector(`[data-slot="${name}"]`);
+    const fade = (tag, text, i = 0) => `<${tag} class="exp-fade" style="--i:${i}">${esc(text)}</${tag}>`;
 
     function render(i) {
       const it = items[i];
-      const hasResult = it.result.length > 0;
-      left.innerHTML =
-        card("exp-name", "", `<h3>${esc(it.name)}</h3>`) +
-        (it.org ? card("exp-org", "", `<p>${esc(it.org)}</p>`) : "") +
-        card("exp-dates", "", `<time>${esc(it.dates)}</time>`) +
-        (hasResult ? card("exp-desc", "", `<p>${esc(it.desc)}</p>`) : "");
-      right.innerHTML =
-        card(
-          "exp-result",
-          hasResult ? "Resultado" : "Descripción",
-          hasResult ? `<ul>${it.result.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : `<p>${esc(it.desc)}</p>`
-        ) +
-        (it.stack.length
-          ? card("exp-stack", "Tecnologías", `<div class="exp-chips">${it.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>`)
-          : "");
-      photo.src = it.img;
-      photo.classList.remove("pop");
-      void photo.offsetWidth;
-      photo.classList.add("pop");
+      const cards = [...stage.querySelectorAll(".exp-card")];
+      const filled = slot("name").childElementCount > 0;
+      const from = cards.map((c) => c.getBoundingClientRect().height);
+      cards.forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
+
+      slot("name").innerHTML = fade("h3", it.name);
+      slot("org").innerHTML = fade("p", it.org, 1);
+      slot("dates").innerHTML = fade("time", it.dates, 2);
+      slot("desc").innerHTML = fade("p", it.desc, 3);
+      slot("result").innerHTML = `<ul>${it.result.map((r, n) => fade("li", r, n + 2)).join("")}</ul>`;
+      slot("stack").innerHTML = it.stack.map((s, n) => `<span class="chip exp-fade" style="--i:${n + 4}">${esc(s)}</span>`).join("");
+      if (photo.getAttribute("src") !== it.img) photo.src = it.img;
+
+      if (!filled || prefersReducedMotion) return;
+      const to = cards.map((c) => c.offsetHeight);
+      cards.forEach((c, n) => {
+        c.animate([{ height: `${from[n]}px` }, { height: `${to[n]}px` }], { duration: 500, easing: "ease-in-out" });
+      });
+    }
+
+    // redibuja las flechas mientras las cajas se mueven
+    function follow() {
+      cancelAnimationFrame(raf);
+      const end = performance.now() + 650;
+      (function step() {
+        drawLines();
+        if (performance.now() < end) raf = requestAnimationFrame(step);
+      })();
     }
 
     function drawLines(replay) {
@@ -302,30 +320,29 @@
       d.push(`M${hubR} ${hubY}C${hubR + 50} ${hubY} ${tx - 50} ${ty} ${tx} ${ty}`);
       d.push(`M${tx - 9} ${ty - 5}L${tx} ${ty}L${tx - 9} ${ty + 5}`);
       lines.setAttribute("viewBox", `0 0 ${s.width} ${s.height}`);
-      if (replay || lines.children.length !== d.length) {
-        lines.innerHTML = d.map((p, n) => `<path d="${p}" pathLength="1" style="--i:${n}"/>`).join("");
-      } else {
-        [...lines.children].forEach((p, n) => p.setAttribute("d", d[n]));
-      }
+      while (lines.children.length < d.length) lines.append(document.createElementNS("http://www.w3.org/2000/svg", "path"));
+      d.forEach((p, n) => lines.children[n].setAttribute("d", p));
     }
 
     function sync() {
       const run = !userPaused && !hovering && visible && !document.hidden;
-      [ringAnim, fillAnim].forEach((a) => {
-        if (!a || a.playState === "finished") return;
-        if (run) a.play();
-        else a.pause();
-      });
+      if (!ringAnim || ringAnim.playState === "finished") return;
+      if (run) ringAnim.play();
+      else ringAnim.pause();
     }
 
     function startProgress() {
+      // el anillo retrocede suavemente desde donde esté y vuelve a llenarse
+      const from = parseFloat(getComputedStyle(ring).strokeDashoffset) || 0;
       if (ringAnim) ringAnim.cancel();
-      if (fillAnim) fillAnim.cancel();
-      const fill = tabs[current].querySelector(".exp-tab-fill");
-      ringAnim = ring.animate([{ strokeDashoffset: RING_C }, { strokeDashoffset: 0 }], { duration: DURATION, easing: "linear", fill: "forwards" });
-      fillAnim = fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: DURATION, easing: "linear", fill: "forwards" });
-      ringAnim.onfinish = () => go(current + 1);
-      sync();
+      const back = ring.animate([{ strokeDashoffset: from }, { strokeDashoffset: RING_C }], { duration: 500, easing: "ease-in-out", fill: "forwards" });
+      ringAnim = back;
+      back.onfinish = () => {
+        ringAnim = ring.animate([{ strokeDashoffset: RING_C }, { strokeDashoffset: 0 }], { duration: DURATION, easing: "linear", fill: "forwards" });
+        back.cancel();
+        ringAnim.onfinish = () => go(current + 1);
+        sync();
+      };
     }
 
     function go(i) {
@@ -339,7 +356,7 @@
       });
       stage.setAttribute("aria-labelledby", "exp-tab-" + current);
       render(current);
-      requestAnimationFrame(() => drawLines(true));
+      follow();
       startProgress();
     }
 

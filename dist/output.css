@@ -3030,18 +3030,6 @@ nav.has-active::before{
   max-width: calc(100% - 1.1rem);
 }
 
-.exp-tab-fill{
-  position: absolute;
-  left: 0px;
-  bottom: 0px;
-  height: 0.125rem;
-  width: 100%;
-  transform-origin: left;
-  --tw-bg-opacity: 1;
-  background-color: rgb(41 151 255 / var(--tw-bg-opacity, 1));
-  transform: scaleX(0);
-}
-
 .exp-stage{
   position: relative;
   display: grid;
@@ -3067,9 +3055,6 @@ nav.has-active::before{
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 1;
-  animation: exp-draw 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
-  animation-delay: calc(0.3s + var(--i) * 0.08s);
 }
 
 .exp-left{
@@ -3089,6 +3074,7 @@ nav.has-active::before{
 }
 
 .exp-card{
+  overflow: hidden;
   border-radius: 12px;
   border-width: 1px;
   border-color: rgba(255, 255, 255, 0.24);
@@ -3098,23 +3084,21 @@ nav.has-active::before{
   padding-right: 1.25rem;
   padding-top: 1rem;
   padding-bottom: 1rem;
+}
+
+.exp-fade {
   animation: exp-in 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+  animation-delay: calc(var(--i) * 60ms);
 }
 
-.exp-left .exp-card:nth-child(1) {
-  animation-delay: 0.05s;
+time.exp-fade {
+  display: inline-block;
 }
 
-.exp-left .exp-card:nth-child(2) {
-  animation-delay: 0.12s;
-}
-
-.exp-left .exp-card:nth-child(3) {
-  animation-delay: 0.19s;
-}
-
-.exp-left .exp-card:nth-child(4) {
-  animation-delay: 0.26s;
+@media (prefers-reduced-motion: reduce) {
+  .exp-fade {
+    animation: none;
+  }
 }
 
 .exp-name h3{
@@ -3864,6 +3848,10 @@ nav.has-active::before{
 .blur{
   --tw-blur: blur(8px);
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+.ease-in-out{
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ============================================================
