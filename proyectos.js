@@ -15,7 +15,8 @@ async function mostrarHistoria() {
   }
   if (hay && !lista.hidden) listaY = window.scrollY;
   if (hay) {
-    const res = await fetch("fragments/focusbot.html");
+    let res = await fetch("fragments/focusbot.html");
+    if (!res.ok) res = await fetch("public/fragments/focusbot.html");
     if (!res.ok) {
       console.error("Historia: no se encuentra", res.url, res.status);
       return;
