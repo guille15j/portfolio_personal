@@ -1,82 +1,148 @@
-<article class="section section-alt story">
-  <div class="bot bot-hero" aria-hidden="true"></div>
-  <div>
-    <a class="case-link" href="#">← Todos los proyectos</a>
+<article class="fbx">
+  <a class="case-link" href="#">← Todos los proyectos</a>
+
+
+  <header class="fbx-head" data-indice="Inicio">
+    <div>
+      <span class="fbx-eyes" aria-hidden="true"><i></i><i></i></span>
+      <h2>Abre Focus.Bot</h2>
+      <p>Un robot de escritorio para concentrarte sin mirar el móvil. Nació en el aula: veía a mis alumnos perder el hilo por distracciones que viven en el mismo aparato que la tarea. Desmóntalo capa a capa.</p>
+    </div>
+
+  </header>
+
+  <dl class="fbx-ficha">
+    <div><dt>Proyecto</dt><dd>TFG · 3 meses</dd></div>
+    <div><dt>Mi rol</dt><dd>Desarrollado en solitario</dd></div>
+    <div><dt>Stack</dt><dd>ESP32 (C++), Flask, PostgreSQL, React Native, MQTT y Docker</dd></div>
+    <div><dt>Código</dt><dd><a href="https://github.com/guille15j/Focus.Bot_App" target="_blank" rel="noopener noreferrer">App</a> · <a href="https://github.com/guille15j/focusbot_backend" target="_blank" rel="noopener noreferrer">Backend</a> · <a href="https://github.com/guille15j/Focus.Bot_finware" target="_blank" rel="noopener noreferrer">Hardware</a></dd></div>
+  </dl>
+
+  <section class="fbx-video" hidden>
+    <h3>Míralo funcionando</h3>
+    <video controls playsinline preload="metadata"></video>
+  </section>
+
+  <h3 class="fbx-title">Qué es y para qué sirve</h3>
+  <ol class="fbx-flow fbx-tres">
+    <li><h4>Qué es</h4><p>Un robot de escritorio dedicado solo a gestionar tu tiempo con ciclos Pomodoro, con su servidor y su app móvil.</p></li>
+    <li><h4>Para quién</h4><p>Para quien estudia o trabaja con las distracciones en el mismo dispositivo que la tarea.</p></li>
+    <li><h4>Con qué objetivo</h4><p>Sacar el temporizador del móvil y convertir el empezar a concentrarse en un gesto físico, a bajo coste.</p></li>
+  </ol>
+
+  <h3 class="fbx-title">Cómo es una sesión</h3>
+  <ol class="fbx-flow">
+    <li><h4>La creas</h4><p>Eliges en la app la actividad y sus tiempos de trabajo y descanso.</p></li>
+    <li><h4>Le llega</h4><p>El servidor envía la orden a tu robot por MQTT.</p></li>
+    <li><h4>La aceptas</h4><p>Desde el propio robot, sin desbloquear el móvil.</p></li>
+    <li><h4>La revisas</h4><p>Vuelve como superada, fallida o rechazada, y queda en tu historial.</p></li>
+  </ol>
+
+  <h3 class="fbx-title">Arquitectura</h3>
+  <div class="fbx-arq">
+    <div class="fbx-nodo"><b>App móvil</b><span>React Native</span></div>
+    <span class="fbx-enlace">HTTPS</span>
+    <div class="fbx-centro">
+    <div class="fbx-compose">
+      <span>Docker Compose · red interna</span>
+      <div class="fbx-nodo"><b>NGINX</b><span>Filtro y certificado autofirmado</span></div>
+      <div class="fbx-nodo fbx-nucleo"><b>Servidor Python</b><span>Flask: API, lógica de negocio y decisiones</span><em>Único acceso a los datos</em></div>
+      <div class="fbx-nodo"><b>Broker MQTT</b><span>Órdenes y resultados</span></div>
+    </div>
+      <span class="fbx-enlace">↕ Servidor Python · SQL</span>
+      <div class="fbx-nodo"><b>Base de datos</b><span>PostgreSQL en Supabase</span></div>
+    </div>
+    <span class="fbx-enlace">MQTT sin cifrar</span>
+    <div class="fbx-nodo"><b>Robot</b><span>ESP32</span></div>
   </div>
-  <div class="section-head">
-    <h2>FocusBot: lo que se rompió y cómo lo arreglé</h2>
-    <p class="section-intro">Un robot de escritorio que te ayuda a concentrarte sin mirar el móvil. Hice el hardware, el firmware, el backend y la app.</p>
-  </div>
-  <div class="feats">
-    <div class="feat">
-      <h3>Por qué nació</h3>
-      <p>Como profesor y monitor veía a alumnos perder la atención, no por falta de capacidad, sino porque las distracciones viven en el mismo dispositivo que la tarea. A los adultos les pasa igual. Por eso saqué el temporizador del móvil.</p>
+
+
+  <h3 class="fbx-title">Desmóntalo capa a capa</h3>
+  <div class="fbx-body">
+    <div class="fbx-stack" role="radiogroup" aria-label="Capas de Focus.Bot">
+      <label class="fbx-layer"><input type="radio" name="fbx" checked><span>Cuerpo</span></label>
+      <label class="fbx-layer"><input type="radio" name="fbx"><span>Mirada</span></label>
+      <label class="fbx-layer"><input type="radio" name="fbx"><span>Tacto y voz</span></label>
+      <label class="fbx-layer"><input type="radio" name="fbx"><span>Cerebro</span></label>
+      <label class="fbx-layer"><input type="radio" name="fbx"><span>Mensajes</span></label>
+      <label class="fbx-layer"><input type="radio" name="fbx"><span>Servidor</span></label>
+      <label class="fbx-layer"><input type="radio" name="fbx"><span>App</span></label>
+    </div>
+
+    <div class="fbx-panels">
+      <section class="fbx-panel">
+        <h3>Una carcasa que se cierra sin tornillos</h3>
+        <p>Diseñada en Fusion360 e impresa en 3D, pensada para vivir en un escritorio y alimentarse por USB, sin batería que cargar ni riesgos de litio.</p>
+        <h4>Donde se complicó</h4><p>No cabía. La rejilla del altavoz no se imprimía con nitidez y varias piezas no encajaban con los módulos ya soldados.</p>
+        <h4>Lo que hice</h4><p>Iterar el modelo, soldar en una PCB de pruebas con cables mínimos y fijar la tapa con resortes impresos.</p>
+      </section>
+      <section class="fbx-panel">
+        <h3>Ojos que dicen cómo vas</h3>
+        <p>Una pantalla circular TFT de 1,28 pulgadas (GC9A01) con ojos animados y un arco de progreso. Se entiende de un vistazo, sin leer un cronómetro.</p>
+        <h4>Donde se complicó</h4><p>En reposo quería oscuridad total y el software no bastaba.</p>
+        <h4>Lo que hice</h4><p>Un transistor BC547, gobernado por el ESP32, corta físicamente la retroiluminación.</p>
+      </section>
+      <section class="fbx-panel">
+        <h3>Se toca, y contesta</h3>
+        <p>Un sensor táctil TTP223 distingue toque, doble toque y pulsación larga. No tiene partes móviles que desgastar. Un DFPlayer Mini pone el sonido ambiente.</p>
+        <h4>Donde se complicó</h4><p>El altavoz metía ruido por picos de tensión en la línea serie.</p>
+        <h4>Lo que hice</h4><p>Una resistencia de 1 kΩ en la línea RX. El ruido desapareció.</p>
+      </section>
+      <section class="fbx-panel">
+        <h3>Autónomo una vez arranca</h3>
+        <p>Firmware en C++ con una máquina de estados. Recibida la orden, el robot gestiona solo tiempos, ciclos y cambios de estado. Para conectarlo a tu WiFi abre su propio portal.</p>
+        <h4>Donde se complicó</h4><p>El ESP8266 inicial se reiniciaba al añadir el audio.</p>
+        <h4>Lo que hice</h4><p>Migrar al ESP32: más suministro, doble núcleo y LittleFS para guardar la configuración.</p>
+      </section>
+      <section class="fbx-panel">
+        <h3>Cada robot, sus propios canales</h3>
+        <p>MQTT con tres tópicos por dirección MAC: órdenes, estado y resultado. Añadir otro robot no cambia la arquitectura, y el canal no depende de quién sea su dueño.</p>
+        <h4>Lo que decidí</h4><p>QoS 0, por latencia. Si una orden se pierde, el usuario lo ve y la repite, y el servidor protege la integridad de los datos. Si no hay conexión con el broker, devuelve un 503.</p>
+        <h4>Lo que falta</h4><p>Por plazos, MQTT viaja sin cifrar y aún no hay pruebas automatizadas. Son los siguientes pasos.</p>
+      </section>
+      <section class="fbx-panel">
+        <h3>El cerebro de las decisiones</h3>
+        <p>El servidor en Python concentra la lógica de negocio: valida cada petición, decide qué hacer y registra lo que ocurre. Expone una API REST con Flask, organizada en blueprints y validada con Pydantic, sobre PostgreSQL en Supabase. Cinco tablas: usuarios, robots, actividades, tipos de actividad e historial.</p>
+        <h4>Acceso</h4><p>Registro con código por correo o con Google OAuth2, y sesiones con JWT.</p>
+        <h4>Despliegue</h4><p>Docker Compose con NGINX, Flask y el broker MQTT en una red interna. HTTPS con certificado autofirmado y secretos en un archivo .env que no se publica en GitHub.</p>
+      </section>
+      <section class="fbx-panel">
+        <h3>El mando a distancia</h3>
+        <p>React Native con Expo y React Native Paper. Vinculas tu robot, creas actividades, las envías y consultas el resultado y tu historial.</p>
+        <h4>Lo que viene</h4><p>Gráficas del historial y actualizaciones del firmware por WiFi.</p>
+      </section>
     </div>
   </div>
 
-  <img class="case-image" src="resources/img/focusbot/focubot_banner.png" alt="Carcasa de FocusBot">
 
-  <div class="feats">
-    <div class="feat">
-      <h3>Cómo funciona</h3>
-      <div class="shift">
-        <div class="shift-before"><b>App</b><p>Creas la actividad y la envías a tu robot.</p></div>
-        <div class="shift-how"><b>Servidor</b><p>Una API en Flask guarda los datos en PostgreSQL y manda la orden por MQTT.</p></div>
-        <div class="shift-after"><b>Robot</b><p>Ejecuta la sesión por sí solo y devuelve el resultado.</p></div>
-      </div>
-      <p>Cada cambio importante pide un toque deliberado, y unos ojos animados muestran si toca concentrarse o descansar.</p>
-    </div>
-  </div>
 
-  <div class="feats">
-    <div class="feat">
-      <div class="bot bot-reboot" aria-hidden="true"></div>
-      <h3>El conjunto se reiniciaba solo</h3>
-      <div class="shift">
-        <div class="shift-before"><b>Qué pasaba</b><p>Al añadir el audio, el ESP8266 sufría reinicios y fallos de comunicación.</p></div>
-        <div class="shift-how"><b>Qué hice</b><p>Migré a un ESP32, con más capacidad de suministro y doble núcleo para pantalla, audio y red.</p></div>
-        <div class="shift-after"><b>Resultado</b><p>Problema de alimentación resuelto.</p></div>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="bot bot-noise" aria-hidden="true"></div>
-      <h3>El altavoz hacía ruido</h3>
-      <div class="shift">
-        <div class="shift-before"><b>Qué pasaba</b><p>Picos y tensión residual en la línea serie entre la placa y el módulo de audio.</p></div>
-        <div class="shift-how"><b>Qué hice</b><p>Añadí una resistencia de 1 kΩ en la línea RX.</p></div>
-        <div class="shift-after"><b>Resultado</b><p>El ruido desapareció.</p></div>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="bot bot-sleep" aria-hidden="true"></div>
-      <h3>La pantalla no se apagaba del todo</h3>
-      <div class="shift">
-        <div class="shift-before"><b>Qué pasaba</b><p>En reposo, el control por software no bastaba.</p></div>
-        <div class="shift-how"><b>Qué hice</b><p>Un transistor BC547, gobernado por el ESP32, corta la retroiluminación.</p></div>
-        <div class="shift-after"><b>Resultado</b><p>Apagado total en reposo.</p></div>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="bot bot-squeeze" aria-hidden="true"></div>
-      <h3>No cabía</h3>
-      <div class="shift">
-        <div class="shift-before"><b>Qué pasaba</b><p>Cables y módulos chocaban, y varias carcasas impresas no encajaban.</p></div>
-        <div class="shift-how"><b>Qué hice</b><p>Soldé en una PCB de pruebas con cables mínimos y rediseñé en Fusion360 hasta ajustar.</p></div>
-        <div class="shift-after"><b>Resultado</b><p>Tapa fijada con resortes impresos, sin tornillos ni adhesivos.</p></div>
-      </div>
-    </div>
+  <h3 class="fbx-title">El resultado y cómo llegué</h3>
+  <ol class="fbx-flow fbx-tres">
+    <li><h4>Integrar pronto</h4><p>Uní las piezas desde temprano, así los fallos de alimentación, audio y encaje salieron con margen para rediseñar.</p></li>
+    <li><h4>Iterar</h4><p>Cambié de microcontrolador, ajusté el circuito y reimprimí la carcasa hasta que todo encajó.</p></li>
+    <li><h4>Entregar</h4><p>Mi TFG: en tres meses, un sistema que funciona de principio a fin, documentado y evaluado con un 10/10.</p></li>
+  </ol>
 
-    <div class="feat">
-      <h3>Una decisión: enviar órdenes sin garantía de entrega</h3>
-      <p>Uso MQTT con QoS 0 para reducir la latencia. Si una orden se pierde, el usuario lo ve y la repite, mientras el servidor protege la integridad de los datos. Cada robot tiene sus propios canales según su dirección MAC, así que añadir otro no cambia la arquitectura.</p>
+  <section class="fbx-learn" data-indice="Lo que me llevé">
+    <h3>Lo que me llevé</h3>
+    <div>
+      <p><b>Hardware y firmware.</b> Comunicación SPI y UART, C++ modular con máquina de estados y diseño 3D con impresión.</p>
+      <p><b>Servidor y datos.</b> APIs REST con Flask, autenticación JWT y OAuth2, y PostgreSQL con migraciones y transacciones.</p>
+      <p><b>Forma de trabajar.</b> Planificar con realismo, iterar sobre soluciones imperfectas y documentar para detectar incoherencias.</p>
     </div>
-    <div class="feat">
-      <h3>Lo que me llevo</h3>
-      <p>Integrar todo pronto fue un acierto: los fallos graves aparecieron cuando aún había margen para rediseñar.</p>
-    </div>
-    <div class="feat">
-      <h3>Qué haría después</h3>
-      <p>Gráficas del historial, que solo requieren tocar la app, y actualizaciones del firmware por WiFi para no depender del cable.</p>
-    </div>
-  </div>
+  </section>
+
+  <img class="fbx-banner" src="resources/img/focusbot/focubot_banner.png" alt="Focus.Bot: el robot y su aplicación móvil">
+
+  <aside class="fbx-end" data-indice="Contacto">
+
+    <h3>¿Hablamos de lo que puedo construir contigo?</h3>
+    <a class="fbx-btn" href="index.html#canal">Contactar</a>
+    <nav class="fbx-repos" aria-label="Repositorios en GitHub">
+      <span>Código en GitHub</span>
+      <a class="fbx-code" href="https://github.com/guille15j/Focus.Bot_App" target="_blank" rel="noopener noreferrer">App</a>
+      <a class="fbx-code" href="https://github.com/guille15j/focusbot_backend" target="_blank" rel="noopener noreferrer">Backend</a>
+      <a class="fbx-code" href="https://github.com/guille15j/Focus.Bot_finware" target="_blank" rel="noopener noreferrer">Hardware</a>
+    </nav>
+  </aside>
 </article>

@@ -175,11 +175,12 @@
     near: [[1320, 980, 40, 26, 10, 0.18, 7]],
   };
 
-  document.querySelectorAll("[data-contour]").forEach((svg) => {
+  window.pintarCurvas = (raiz) => raiz.querySelectorAll("[data-contour]").forEach((svg) => {
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("d", CONTOURS[svg.dataset.contour].map((args) => contourRings(...args)).join(""));
     svg.appendChild(path);
   });
+  window.pintarCurvas(document);
 
   /* ============ PARALLAX DEL FONDO DEL HERO ============ */
   if (hero && !prefersReducedMotion) {
