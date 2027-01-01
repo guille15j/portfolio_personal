@@ -7,7 +7,7 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     rolldownOptions: {
-      input: { main: "index.html", proyectos: "proyectos.html" },
+      input: { main: "index.html", proyectos: "proyectos.html", notFound: "404.html" },
     },
   },
 });

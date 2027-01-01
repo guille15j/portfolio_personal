@@ -1,6 +1,6 @@
 {
     "liveServer.settings.port": 5501,
-    "liveServer.settings.root": "/dist",
+    // "liveServer.settings.root": "/dist",
     "css.lint.unknownAtRules": "ignore",
     "css.lint.unknownProperties": "ignore",
     "errorLens.severity": {

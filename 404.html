@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <meta name="robots" content="noindex">
+  <title>Página no encontrada · Guillermo Santos Sánchez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/dist/output.css">
+</head>
+<body>
+
+<div class="nav-wrap" style="display:none">
+  <a href="/" class="nav-mark">GS<span class="nav-mark-dot">.</span></a>
+  <nav id="mainNav" aria-label="Navegación principal">
+    <a href="/index.html#casos" class="nav-link">Proyectos</a>
+    <a href="/index.html#registro" class="nav-link">Trayectoria</a>
+    <a href="/index.html#titulos" class="nav-link">Títulos</a>
+    <a href="/index.html#sistemas" class="nav-link">Stack</a>
+    <a href="/index.html#sobre-mi" class="nav-link">Sobre mí</a>
+    <a href="/index.html#canal" class="nav-link nav-link-cta">Contacto</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<main class="hero items-center justify-center text-center">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-layers">
+      <div class="hero-layer hero-layer-far"><div><svg viewBox="0 0 1600 1600" preserveAspectRatio="xMaxYMid slice" data-contour="far"></svg></div></div>
+      <div class="hero-layer hero-layer-mid"><div><svg viewBox="0 0 1600 1600" preserveAspectRatio="xMaxYMid slice" data-contour="mid"></svg></div></div>
+      <div class="hero-layer hero-layer-near"><div><svg viewBox="0 0 1600 1600" preserveAspectRatio="xMaxYMid slice" data-contour="near"></svg></div></div>
+    </div>
+  </div>
+
+  <div class="relative flex flex-col items-center gap-3">
+    <div class="nf-code" role="img" aria-label="Error 404">
+      <span aria-hidden="true">4</span>
+      <div class="nf-stack" role="button" tabindex="0" aria-label="Error 404: encajar la pieza y volver al inicio">
+        <svg viewBox="0 0 200 104"><path d="M100 4L196 46V60L100 102L4 60V46Z"/><path d="M4 46L100 88L196 46M100 88V102"/></svg>
+        <svg viewBox="0 0 200 104"><path d="M100 4L196 46V60L100 102L4 60V46Z"/><path d="M4 46L100 88L196 46M100 88V102"/></svg>
+        <svg class="nf-missing" viewBox="0 0 200 104"><path d="M100 4L196 46L100 88L4 46Z"/></svg>
+        <svg viewBox="0 0 200 104"><path d="M100 4L196 46V60L100 102L4 60V46Z"/><path d="M4 46L100 88L196 46M100 88V102"/></svg>
+        <svg viewBox="0 0 200 104"><path d="M100 4L196 46V60L100 102L4 60V46Z"/><path d="M4 46L100 88L196 46M100 88V102"/></svg>
+      </div>
+      <span aria-hidden="true">4</span>
+    </div>
+    <h1 class="nf-title">Esta pieza no está.</h1>
+    <p class="text-text-muted max-w-[42ch]">La página que buscas no existe. Toca la pila y coloca la pieza.</p>
+    <div class="flex flex-wrap justify-center gap-3 mt-2">
+      <a class="btn nf-primary" href="/">Volver al inicio</a>
+      <a class="btn nf-secondary" href="/proyectos.html">Ver proyectos →</a>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="/identidad_tech.js"></script>
+<script type="module">
+  const pila = document.querySelector(".nf-stack");
+  const encajar = () => {
+    if (pila.classList.contains("done")) return;
+    pila.classList.add("done");
+    setTimeout(() => location.assign("/"), 1100);
+  };
+  pila.addEventListener("click", encajar);
+  pila.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); encajar(); }
+  });
+</script>
+</body>
+</html>
