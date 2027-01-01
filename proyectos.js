@@ -6,6 +6,7 @@ window.addEventListener("pageshow", () => document.body.classList.remove("page-o
 const historia = document.getElementById("historia");
 const lista = document.getElementById("casos");
 let listaY = 0;
+const proyectos = ["focusbot", "incidesk"];
 
 let indiceControl;
 
@@ -50,11 +51,11 @@ function crearIndice(contenedor) {
   marcar();
 }
 
-function montarVideo(contenedor) {
+function montarVideo(contenedor, id) {
   const seccion = contenedor.querySelector(".fbx-video");
   if (!seccion) return;
   const video = seccion.querySelector("video");
-  const rutas = ["public/resources/videos/focusbot.mp4", "resources/videos/focusbot.mp4"];
+  const rutas = [`resources/videos/${id}.mp4`, `public/resources/videos/${id}.mp4`];
 
   video.addEventListener("loadedmetadata", () => {
     seccion.hidden = false;
@@ -71,15 +72,16 @@ function montarVideo(contenedor) {
 }
 
 async function mostrarHistoria() {
-  const hay = location.hash === "#focusbot";
+  const id = location.hash.slice(1);
+  const hay = proyectos.includes(id);
   if (!lista || !historia) {
     console.error("Historia: falta en proyectos.html", { lista, historia });
     return;
   }
   if (hay && !lista.hidden) listaY = window.scrollY;
   if (hay) {
-    let res = await fetch("fragments/focusbot.html");
-    if (!res.ok) res = await fetch("public/fragments/focusbot.html");
+    let res = await fetch(`fragments/${id}.html`);
+    if (!res.ok) res = await fetch(`public/fragments/${id}.html`);
     if (!res.ok) {
       console.error("Historia: no se encuentra", res.url, res.status);
       return;
@@ -94,34 +96,15 @@ async function mostrarHistoria() {
 
     const capas = ["far", "mid", "near"].map((n) =>
       `<div class="hero-layer hero-layer-${n}"><div><svg viewBox="0 0 1600 1600" preserveAspectRatio="xMaxYMid slice" data-contour="${n}"></svg></div></div>`).join("");
-    historia.querySelector(".fbx").insertAdjacentHTML("afterbegin",
+    historia.querySelector(".fbx")?.insertAdjacentHTML("afterbegin",
       `<div class="fbx-bg" aria-hidden="true"><div class="hero-bg"><div class="hero-layers">${capas}</div></div></div>`);
     window.pintarCurvas?.(historia);
     crearIndice(historia);
 
-    const bloque = historia.querySelector(".fbx-video");
-    if (bloque) {
-      const video = bloque.querySelector("video");
-      const rutas = ["resources/videos/focusbot.mp4", "public/resources/videos/focusbot.mp4"];
-      video.addEventListener("loadedmetadata", () => {
-        bloque.hidden = false;
-        bloque.dataset.indice = "Demo";
-        crearIndice(historia);
+    montarVideo(historia, id);
 
-    montarVideo(historia);
-      }, { once: true });
-      video.addEventListener("error", () => {
-        const url = video.src;
-        fetch(url, { method: "HEAD" }).then((r) =>
-          console.warn("Vídeo no cargado:", url, "estado", r.status, r.headers.get("content-type"), "error", video.error?.code));
-        if (rutas.length) video.src = rutas.shift();
-        else bloque.remove();
-      });
-      video.src = rutas.shift();
-    }
-
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const cuerpo = historia.querySelector(".fbx-body");
+    const cuerpo = historia.querySelector(".fbx-body");
+    if (cuerpo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const radios = [...cuerpo.querySelectorAll(".fbx-layer input")];
       let visible = false;
 
@@ -172,7 +155,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     historia?.style.setProperty("--my", (e.clientY / window.innerHeight - 0.5) * 2);
   }, { passive: true })
 }
-if (location.hash === "#focusbot") mostrarHistoria();
+if (proyectos.includes(location.hash.slice(1))) mostrarHistoria();
 
 const vieneDelIndex =
   sessionStorage.getItem("indexY") !== null &&

@@ -2,6 +2,7 @@
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "./proyectos.css";
+@import "./incidesk.css";
 @import "tailwindcss/utilities";
 
 @media (prefers-reduced-motion: no-preference) {

@@ -5720,6 +5720,371 @@ html:has(.nf-code), body:has(.nf-code) {
   transition: filter 0.4s 0.3s;
 }
 
+/* -------- Incidesk: se carga después de los estilos comunes -------- */
+
+.fbx.inc, #historia:has(.fbx.inc) {
+  --inc: rgb(129, 140, 248);
+  --inc-card: #1c1c1f;
+  --inc-line: #34343a;
+  --inc-muted: #a1a1aa;
+}
+
+.fbx.inc .case-link, .fbx.inc .fbx-panel h4 {
+  color: var(--inc);
+}
+
+.fbx.inc .fbx-btn {
+  background: var(--inc);
+  border-radius: 10px;
+}
+
+#historia:has(.fbx.inc) .indice button[data-activo]::after {
+  background: var(--inc);
+}
+
+/* estados: los únicos colores además del índigo */
+
+.inc .inc-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+.inc .abierto {
+  --c: #4ade80;
+}
+
+.inc .pendiente {
+  --c: #fbbf24;
+}
+
+.inc .cerrado {
+  --c: #a1a1aa;
+}
+
+/* cabecera: el ticket */
+
+.inc .inc-ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(21rem, 100%);
+  padding: 16px;
+  text-align: left;
+  font-size: 0.875rem;
+  background: var(--inc-card);
+  border: 1px solid var(--inc-line);
+  border-radius: 12px;
+}
+
+.inc .inc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--inc-muted);
+  font-family: monospace;
+}
+
+.inc .inc-estados {
+  display: grid;
+  justify-items: end;
+}
+
+.inc .inc-estados > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+
+.inc .inc-estados > .abierto {
+  opacity: 1;
+}
+
+.inc .inc-msg {
+  align-self: flex-start;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #2a2a2f;
+  color: #fff;
+}
+
+.inc .inc-resp {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--inc) 28%, var(--inc-card));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inc .inc-estados > span {
+    animation: inc-estado 9s infinite backwards;
+  }
+
+  .inc .inc-estados > .pendiente {
+    animation-delay: 3s;
+  }
+
+  .inc .inc-estados > .cerrado {
+    animation-delay: 6s;
+  }
+
+  .inc .inc-resp {
+    animation: inc-resp 9s infinite;
+  }
+}
+
+@keyframes inc-estado {
+  0% {
+    opacity: 0;
+  }
+
+  4%, 31% {
+    opacity: 1;
+  }
+
+  35%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes inc-resp {
+  0%, 28% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  35%, 95% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ficha */
+
+@media (min-width: 820px) {
+  .fbx.inc .fbx-ficha {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+}
+
+/* listas propias */
+
+.fbx.inc .inc-filas, .fbx.inc .inc-chat, .fbx.inc .inc-datos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* filas tipo bandeja */
+
+.fbx.inc .inc-filas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  background: var(--inc-card);
+  border: 1px solid var(--inc-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fbx.inc .inc-filas li {
+  display: grid;
+  gap: 6px 32px;
+  padding: 20px 24px;
+  background: none;
+  border-left: 3px solid transparent;
+}
+
+.fbx.inc .inc-filas li + li {
+  border-top: 1px solid var(--inc-line);
+}
+
+.fbx.inc .inc-filas li:hover {
+  border-left-color: var(--inc);
+}
+
+.fbx.inc .inc-filas h4 {
+  margin: 0;
+  color: #fff;
+}
+
+@media (min-width: 820px) {
+  .fbx.inc .inc-filas li {
+    grid-template-columns: 14rem 1fr;
+    align-items: baseline;
+  }
+}
+
+/* conversación */
+
+.fbx.inc .inc-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+.fbx.inc .inc-chat li {
+  width: min(30rem, 92%);
+  padding: 16px 20px;
+  border: 1px solid var(--inc-line);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--inc-card);
+}
+
+.fbx.inc .inc-chat .equipo {
+  align-self: flex-end;
+  border-radius: 16px 16px 4px 16px;
+  background: color-mix(in srgb, var(--inc) 12%, var(--inc-card));
+}
+
+.inc .inc-chat small {
+  color: var(--inc-muted);
+  margin-right: 10px;
+}
+
+.fbx.inc .inc-chat h4 {
+  margin: 10px 0 4px;
+  color: #fff;
+}
+
+/* modelo de datos */
+
+.fbx.inc .inc-datos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+.fbx.inc .inc-datos li {
+  padding: 0;
+  background: var(--inc-card);
+  border: 1px solid var(--inc-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fbx.inc .inc-datos h4 {
+  margin: 0;
+  padding: 10px 16px;
+  color: #fff;
+  font-family: monospace;
+  border-bottom: 1px solid var(--inc-line);
+}
+
+.fbx.inc .inc-datos p {
+  padding: 12px 16px;
+}
+
+.fbx.inc .inc-datos .principal {
+  border-color: var(--inc);
+}
+
+@media (min-width: 820px) {
+  .fbx.inc .inc-datos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* arquitectura */
+
+.fbx.inc .fbx-nodo {
+  border-radius: 10px;
+}
+
+.fbx.inc .fbx-nucleo {
+  border-color: var(--inc);
+  background: color-mix(in srgb, var(--inc) 10%, var(--inc-card));
+}
+
+.fbx.inc .fbx-nodo em {
+  color: var(--inc);
+  border-color: var(--inc);
+}
+
+/* capas: columna de tickets */
+
+.fbx.inc .fbx-layer, .fbx.inc .fbx-panel {
+  --c: var(--inc);
+}
+
+.fbx.inc .fbx-body {
+  counter-reset: capa;
+}
+
+.fbx.inc .fbx-stack {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0;
+  background: var(--inc-card);
+  border: 1px solid var(--inc-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fbx.inc .fbx-stack .fbx-layer {
+  counter-increment: capa;
+  display: flex;
+  gap: 12px;
+  height: auto;
+  min-height: 52px;
+  padding: 0 16px;
+  transform: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--inc-line);
+  border-radius: 0;
+}
+
+.fbx.inc .fbx-stack .fbx-layer:last-child {
+  border-bottom: 0;
+}
+
+.fbx.inc .fbx-layer::before {
+  content: "#" counter(capa, decimal-leading-zero);
+  color: var(--inc-muted);
+}
+
+.fbx.inc .fbx-layer svg {
+  display: none;
+}
+
+.fbx.inc .fbx-stack .fbx-layer:has(input:checked) {
+  border-left-color: var(--inc);
+  background: color-mix(in srgb, var(--inc) 14%, transparent);
+  color: #fff;
+}
+
+.fbx.inc .fbx-panel {
+  border-top-width: 1px;
+  border-color: var(--inc-line);
+  border-radius: 12px;
+}
+
+@media (min-width: 820px) {
+  .fbx.inc .fbx-body {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .fbx.inc .fbx-stack {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
 .\!visible{
   visibility: visible !important;
 }
