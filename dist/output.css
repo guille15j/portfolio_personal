@@ -1669,16 +1669,14 @@ nav.has-active::before{
   transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-@media (scripting: enabled) {
-  .reveal{
-    opacity: 0;
-    transform: translateY(28px);
-  }
+.js .reveal{
+  opacity: 0;
+  transform: translateY(28px);
+}
 
-  .reveal.in{
-    opacity: 1;
-    transform: translateY(0);
-  }
+.js .reveal.in{
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* -------- about: del ruido a la calma -------- */

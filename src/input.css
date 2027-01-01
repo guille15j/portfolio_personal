@@ -380,10 +380,8 @@
   .section-intro { @apply mt-3 text-base text-text-muted; }
 
   .reveal { @apply transition-all duration-slow ease-system; }
-  @media (scripting: enabled) {
-    .reveal { @apply opacity-0; transform: translateY(28px); }
-    .reveal.in { @apply opacity-100; transform: translateY(0); }
-  }
+  .js .reveal { @apply opacity-0; transform: translateY(28px); }
+  .js .reveal.in { @apply opacity-100; transform: translateY(0); }
 
 /* -------- about: del ruido a la calma -------- */
   .ab { @apply bg-bg-elevated text-text-main border-y border-line-strong px-pad; padding-block: clamp(3rem, 6vw, 6rem); }
