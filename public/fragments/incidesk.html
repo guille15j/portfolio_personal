@@ -4,19 +4,19 @@
   <header class="fbx-head" data-indice="Inicio">
     <div>
       <span class="inc-ticket" aria-hidden="true">
-        <span class="inc-top"><span>Ticket #128</span>
+        <span class="inc-top"><span>Ticket</span>
           <span class="inc-estados"><span class="inc-tag abierto">Abierto</span><span class="inc-tag pendiente">Pendiente</span><span class="inc-tag cerrado">Cerrado</span></span>
         </span>
         <span class="inc-msg">No puedo acceder a mi cuenta</span>
         <span class="inc-msg inc-resp">Ya está revisado. ¿Puede probar?</span>
       </span>
-      <h2>Gestor de incidencias</h2>
-      <p>Una aplicación web de soporte donde cada incidencia es una conversación entre el cliente y el equipo, con una API REST en Spring detrás. Recórrela capa a capa.</p>
+      <h2>Incidesk</h2>
+      <p>Una aplicación web de soporte donde cada incidencia es una conversación entre el cliente y el equipo, con una API REST en Spring detrás. Sigue el camino de una respuesta.</p>
     </div>
   </header>
 
   <dl class="fbx-ficha">
-    <div><dt>Proyecto</dt><dd>Práctica de DAM · mes y medio</dd></div>
+    <div><dt>Proyecto</dt><dd>Práctica de DAM, mes y medio</dd></div>
     <div><dt>Mi rol</dt><dd>Diseño y desarrollo en solitario</dd></div>
     <div><dt>Stack</dt><dd>Java, Spring, JPA, MySQL/MariaDB, HTML, CSS y JavaScript</dd></div>
   </dl>
@@ -27,24 +27,24 @@
   </section>
 
   <h3 class="fbx-title">Qué es y para qué sirve</h3>
-  <ul class="fbx-flow inc-filas">
-    <li><h4>Qué es</h4><p>Un sistema de tickets con aplicación web y backend propio que organiza cada incidencia como un hilo de mensajes.</p></li>
+  <ul class="fbx-flow inc-pase">
+    <li class="inc-pase-main"><h4>Qué es</h4><p class="inc-lema">Cada incidencia,<br>una conversación.</p><p>Un sistema de tickets con aplicación web y backend propio que organiza cada caso como un hilo de mensajes.</p></li>
     <li><h4>Para quién</h4><p>Para equipos de soporte repartidos en departamentos que atienden a sus clientes.</p></li>
     <li><h4>Con qué objetivo</h4><p>Saber en qué estado está cada caso, quién ha intervenido y de quién se espera respuesta.</p></li>
   </ul>
 
   <h3 class="fbx-title">Cómo es un ticket</h3>
   <ul class="fbx-flow inc-chat">
-    <li class="cliente"><small>Cliente</small><span class="inc-tag abierto">Abierto</span><h4>Se abre</h4><p>El cliente crea la incidencia. Queda sin empleado asignado.</p></li>
-    <li class="equipo"><small>Empleado</small><span class="inc-tag abierto">Abierto</span><h4>Se elige</h4><p>La selecciona a mano o entre tres tickets libres propuestos al azar.</p></li>
-    <li class="equipo"><small>Empleado</small><span class="inc-tag pendiente">Pendiente</span><h4>Se responde</h4><p>Con su primera respuesta queda asignado y se espera al cliente.</p></li>
-    <li class="equipo"><small>Equipo de soporte</small><span class="inc-tag cerrado">Cerrado</span><h4>Se cierra</h4><p>Se registra la fecha de cierre, y puede reabrirse si hace falta.</p></li>
+    <li class="cliente"><small>Cliente</small><span class="inc-tag abierto">Abierto</span><h4>Abre el ticket</h4><p>Crea la incidencia, que todavía no tiene empleado asignado.</p></li>
+    <li class="equipo"><small>Empleado</small><span class="inc-tag pendiente">Pendiente</span><h4>Lo elige y responde</h4><p>Lo selecciona a mano o entre tres libres al azar. Al responder queda asignado.</p></li>
+    <li class="cliente"><small>Cliente</small><span class="inc-tag abierto">Abierto</span><h4>Contesta</h4><p>La conversación sigue en el mismo hilo y vuelve a esperar al equipo.</p></li>
+    <li class="equipo"><small>Equipo de soporte</small><span class="inc-tag cerrado">Cerrado</span><h4>Se cierra</h4><p>Se registra la fecha de cierre. Puede reabrirse si hace falta.</p></li>
   </ul>
 
   <h3 class="fbx-title">Arquitectura</h3>
   <div class="fbx-arq">
     <div class="fbx-nodo"><b>Vista de empleado</b><span>HTML y JavaScript</span></div>
-    <span class="fbx-enlace">REST · fetch</span>
+    <span class="fbx-enlace">REST con fetch</span>
     <div class="fbx-centro">
       <div class="fbx-compose">
         <span>Aplicación Spring</span>
@@ -52,83 +52,93 @@
         <div class="fbx-nodo fbx-nucleo"><b>Servicios</b><span>Reglas de negocio y orquestación</span><em>Devuelven DTO</em></div>
         <div class="fbx-nodo"><b>Repositorios</b><span>JpaRepository y JPQL</span></div>
       </div>
-      <span class="fbx-enlace">↕ JPA · SQL</span>
+      <span class="fbx-enlace">↕ SQL mediante JPA</span>
       <div class="fbx-nodo"><b>Base de datos</b><span>MySQL sobre XAMPP</span></div>
     </div>
-    <span class="fbx-enlace">REST · fetch</span>
+    <span class="fbx-enlace">REST con fetch</span>
     <div class="fbx-nodo"><b>Vista de cliente</b><span>Modo de suplantación</span></div>
   </div>
 
   <h3 class="fbx-title">Modelo de datos</h3>
   <ul class="fbx-flow inc-datos">
-    <li class="principal"><h4>Ticket</h4><p>Título, descripción, estado y fechas. Pertenece a un cliente.</p></li>
-    <li><h4>Persona</h4><p>Datos comunes de la que parten Cliente y Empleado.</p></li>
-    <li><h4>Respuesta</h4><p>Mensaje de un ticket, con su tipo de autor: cliente o empleado.</p></li>
-    <li><h4>Departamento</h4><p>Agrupa empleados y se vincula a varios tickets.</p></li>
-    <li><h4>Macro</h4><p>Texto predefinido de cada empleado para responder antes.</p></li>
-    <li><h4>Asignaciones</h4><p>Dos tablas intermedias unen el ticket con empleados y departamentos, con fecha.</p></li>
+    <li class="inc-raiz"><h4>Ticket</h4><p><code>título</code><code>descripción</code><code>estado</code><code>fecha_creación</code><code>fecha_cierre</code></p></li>
+    <li class="inc-rel"><small>Pertenece a uno</small><h4>Cliente</h4><p>Quien abre la incidencia.</p></li>
+    <li class="inc-rel"><small>Tiene muchas</small><h4>Respuesta</h4><p>Cada mensaje, con su tipo de autor.</p></li>
+    <li class="inc-rel"><small>Varios a varios</small><h4>Empleado</h4><p>Quién ha intervenido y desde qué fecha.</p></li>
+    <li class="inc-rel"><small>Varios a varios</small><h4>Departamento</h4><p>Qué equipos siguen el caso y desde cuándo.</p></li>
+    <li class="inc-extra"><p><b>Persona</b> reúne los datos comunes de Cliente y Empleado. Cada empleado tiene además sus <b>Macros</b>.</p></li>
   </ul>
 
-  <h3 class="fbx-title">Desmóntalo capa a capa</h3>
+  <h3 class="fbx-title">El camino de una respuesta</h3>
   <div class="fbx-body">
-    <div class="fbx-stack" role="radiogroup" aria-label="Capas del gestor de incidencias">
-      <label class="fbx-layer"><input type="radio" name="fbx" checked><span>Datos</span></label>
-      <label class="fbx-layer"><input type="radio" name="fbx"><span>Repositorios</span></label>
+    <div class="fbx-stack" role="radiogroup" aria-label="Recorrido de una respuesta">
+      <label class="fbx-layer"><input type="radio" name="fbx" checked><span>Frontend</span></label>
+      <label class="fbx-layer"><input type="radio" name="fbx"><span>API REST</span></label>
       <label class="fbx-layer"><input type="radio" name="fbx"><span>Servicios</span></label>
       <label class="fbx-layer"><input type="radio" name="fbx"><span>DTO</span></label>
-      <label class="fbx-layer"><input type="radio" name="fbx"><span>API REST</span></label>
-      <label class="fbx-layer"><input type="radio" name="fbx"><span>Frontend</span></label>
-      <label class="fbx-layer"><input type="radio" name="fbx"><span>Productividad</span></label>
+      <label class="fbx-layer"><input type="radio" name="fbx"><span>Repositorios</span></label>
+      <label class="fbx-layer"><input type="radio" name="fbx"><span>Base de datos</span></label>
     </div>
 
     <div class="fbx-panels">
       <section class="fbx-panel">
-        <h3>Un modelo pensado alrededor del ticket</h3>
-        <p>Clientes y empleados especializan una misma persona. A su alrededor, tickets, respuestas, departamentos y macros.</p>
-        <h4>El reto</h4><p>Un ticket puede implicar a varios empleados y departamentos a la vez.</p>
-        <h4>Cómo lo resolví</h4><p>Tablas intermedias con fecha de asignación, para que quienes participaron sigan informados.</p>
+        <code class="inc-code">fetchApi(endpoint, "POST", body)</code>
+        <h3>Una sola puerta hacia la API</h3>
+        <p>La interfaz separa la obtención de datos, su validación y formato, y el pintado.</p>
+        <p class="inc-nota">Una función fetchApi comprueba response.ok y distingue entre JSON y texto, sin repetirlo en cada petición.</p>
       </section>
       <section class="fbx-panel">
-        <h3>Consultas donde viven los datos</h3>
-        <p>Los repositorios heredan de JpaRepository, que aporta las operaciones habituales sin escribirlas.</p>
-        <h4>El reto</h4><p>Filtros y estadísticas que los métodos estándar no cubren.</p>
-        <h4>Cómo lo resolví</h4><p>Consultas propias con @Query, en JPQL o SQL.</p>
+        <code class="inc-code">POST /api/respuesta/add/ticket/{ticketId}/empleado/{employeeId}</code>
+        <h3>Un controlador por servicio</h3>
+        <p>El controlador recibe la petición y delega. Cada recurso tiene sus propios endpoints.</p>
+        <p class="inc-nota">GET consulta, POST crea, PATCH actualiza en parte y DELETE elimina.</p>
       </section>
       <section class="fbx-panel">
+        <code class="inc-code">@Service</code>
         <h3>Las reglas, en un solo sitio</h3>
-        <p>La capa de servicios valida y coordina cada operación antes de tocar la base de datos.</p>
-        <h4>Lo que decidí</h4><p>Los controladores atienden peticiones y los repositorios acceden a datos. La lógica no se reparte entre ellos.</p>
+        <p>La capa de servicios valida y coordina la operación antes de tocar la base de datos.</p>
+        <p class="inc-nota">Ni los controladores ni los repositorios asumen lógica de negocio.</p>
       </section>
       <section class="fbx-panel">
+        <code class="inc-code">Entidad ⇄ Mapeador ⇄ DTO</code>
         <h3>Solo viaja lo necesario</h3>
         <p>Cada entidad del dominio tiene su DTO y un mapeador que convierte en ambos sentidos.</p>
-        <h4>Lo que decidí</h4><p>No exponer las entidades JPA, para reducir el acoplamiento y facilitar el mantenimiento.</p>
+        <p class="inc-nota">No exponer las entidades JPA reduce el acoplamiento y facilita el mantenimiento.</p>
       </section>
       <section class="fbx-panel">
-        <h3>Un controlador por servicio</h3>
-        <p>Tickets, empleados, clientes, departamentos, respuestas, macros y estadísticas, cada uno con sus endpoints.</p>
-        <h4>Los verbos</h4><p>GET consulta, POST crea, PATCH actualiza en parte y DELETE elimina.</p>
+        <code class="inc-code">extends JpaRepository</code>
+        <h3>Consultas donde viven los datos</h3>
+        <p>JpaRepository aporta las operaciones habituales sin escribirlas.</p>
+        <p class="inc-nota">Los filtros y estadísticas más específicos usan @Query, en JPQL o SQL.</p>
       </section>
       <section class="fbx-panel">
-        <h3>Una sola puerta hacia la API</h3>
-        <p>La lógica se separa en tres bloques: obtener datos, validarlos y formatearlos, y pintarlos.</p>
-        <h4>El reto</h4><p>Repetir cabeceras, errores y lectura de respuestas en cada petición.</p>
-        <h4>Cómo lo resolví</h4><p>Una función fetchApi que comprueba response.ok y distingue entre JSON y texto.</p>
-      </section>
-      <section class="fbx-panel">
-        <h3>Responder más rápido y medirlo</h3>
-        <p>Macros con variables como [nombre_cliente] y un módulo de estadísticas con DTO propios.</p>
-        <h4>Qué se mide</h4><p>Tickets del día, estados en 30 días, altas de clientes en un año y actividad de cada empleado.</p>
-        <h4>Notas internas</h4><p>Los mensajes entre departamentos llevan una marca especial y solo aparecen en la vista de empleado.</p>
+        <code class="inc-code">RESPUESTA (ID_TICKET, TIPO_AUTOR, MENSAJE, FECHA)</code>
+        <h3>El mensaje queda en el hilo</h3>
+        <p>La respuesta se guarda asociada a su ticket y a su autor en MySQL.</p>
+        <p class="inc-nota">Las tablas intermedias conservan qué empleados y departamentos han participado, con su fecha.</p>
       </section>
     </div>
   </div>
 
+  <h3 class="fbx-title">Responder más rápido y medirlo</h3>
+  <ul class="fbx-flow inc-tools">
+    <li class="inc-macro">
+      <div class="inc-demo" aria-hidden="true">Ya estamos revisando su incidencia, <span class="inc-var"><span>[nombre_cliente]</span><span>Ana</span></span></div>
+      <h4>Macros</h4><p>Textos predefinidos con variables que se sustituyen por los datos reales al aplicarlos.</p></li>
+    <li class="inc-internas">
+      <div class="inc-demo" aria-hidden="true"><span>Respuesta al cliente</span><span class="inc-priv">Nota interna, solo equipo</span></div>
+      <h4>Notas internas</h4><p>Mensajes entre departamentos, marcados para que solo los vea el equipo.</p></li>
+    <li class="inc-stats">
+      <div class="inc-demo inc-barras" aria-hidden="true"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:60%"></i><i style="--h:85%"></i><i style="--h:100%"></i></div>
+      <h4>Estadísticas</h4><p>Tickets del día, estados en 30 días, altas de clientes en un año y actividad de cada empleado.</p></li>
+  </ul>
+
   <h3 class="fbx-title">El resultado y cómo lo probé</h3>
-  <ul class="fbx-flow inc-filas">
+  <ul class="fbx-flow inc-check">
     <li><h4>Datos realistas</h4><p>Procesos SQL generan clientes, empleados y tickets combinando nombres, apellidos y valores aleatorios.</p></li>
     <li><h4>Flujo completo</h4><p>La suplantación de cliente permite abrir incidencias y responder desde el otro lado.</p></li>
     <li><h4>Gestión</h4><p>Edición de clientes y empleados, altas, tickets por empleado y estadísticas.</p></li>
+    <li class="inc-cierre"><span class="inc-tag cerrado">Cerrado</span><p>Probado de principio a fin, desde los dos lados de la conversación.</p></li>
   </ul>
 
   <section class="fbx-learn" data-indice="Lo que me llevé">
@@ -139,6 +149,8 @@
       <p><b>Frontend.</b> Peticiones asíncronas, tratamiento de errores y separación entre datos e interfaz.</p>
     </div>
   </section>
+
+  <img class="fbx-banner" src="resources/img/projects/incidesk.png" onerror="this.onerror=null;this.src='public/resources/img/projects/incidesk.png'" alt="Aplicación web Incidesk">
 
   <aside class="fbx-end" data-indice="Contacto">
     <h3>¿Hablamos de lo que puedo construir contigo?</h3>
